@@ -4,6 +4,8 @@ export { ComponentDocs } from './componentDocs';
 export { ComponentGrid } from './componentGrid';
 export { DemoSection } from './demoSection';
 export { Playground } from './playground';
+export { GithubLink } from './githubLink';
+export { LanguageSwitch } from './languageSwitch';
 export { PreviewCanvas } from './previewCanvas';
 export { PropsPanel } from './propsPanel';
 export { TokenTable } from './tokenTable';

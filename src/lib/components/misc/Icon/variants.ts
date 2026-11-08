@@ -33,6 +33,8 @@ export const iconWeightVariants = cva('', {
 		weight: {
 			solid: 'fa-solid',
 			regular: 'fa-regular',
+			/** Logos: GitHub, X… (Font Awesome Free ships them). */
+			brands: 'fa-brands',
 			/** Requires Font Awesome Pro. */
 			light: 'fa-light'
 		}

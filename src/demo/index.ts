@@ -6,6 +6,8 @@ export {
 	ComponentDocs,
 	ComponentGrid,
 	DemoSection,
+	GithubLink,
+	LanguageSwitch,
 	Playground,
 	PreviewCanvas,
 	PropsPanel,
