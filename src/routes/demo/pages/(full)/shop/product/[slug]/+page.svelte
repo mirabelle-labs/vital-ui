@@ -6,11 +6,7 @@
 	const { data }: { data: PageData } = $props();
 </script>
 
-<Seo
-	title="{data.product.name} — Aurel Store"
-	description={data.product.description}
-	type="article"
-/>
+<Seo title="{data.product.name} — Aurel Store" description={data.product.description} noindex />
 
 <!-- Keyed so colour, quantity, gallery and tab state reset when navigating between related products. -->
 {#key data.product.slug}

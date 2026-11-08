@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$demo/i18n';
 	import {
 		Spacer,
 		SectionHeader,
@@ -95,7 +96,7 @@
 
 	function invite(person: Person) {
 		toast.success({
-			title: `You invited ${person.name}`,
+			title: t('helpers.youInvited', { name: person.name }),
 			description: person.email
 		});
 		detail.hide();
@@ -112,8 +113,8 @@
 			}),
 			onSubmit: (values) => {
 				toast.success({
-					title: 'Your service is live',
-					description: `${values.name} on port ${values.port}`
+					title: t('helpers.yourServiceIsLive'),
+					description: t('helpers.onPort', { name: values.name, port: values.port })
 				});
 				form.reset();
 			}
@@ -149,7 +150,7 @@
 		},
 		onSuccess: () =>
 			toast.success({
-				title: 'Your changes are saved'
+				title: t('helpers.yourChangesAreSaved')
 			}),
 		concurrent: 'restart'
 	});
@@ -161,7 +162,7 @@
 		},
 		onError: (e) =>
 			toast.danger({
-				title: 'We could not publish your changes',
+				title: t('helpers.weCouldNotPublish'),
 				description: String(e)
 			})
 	});
@@ -173,7 +174,7 @@
 	// --- tones ---------------------------------------------------------------------------
 	const statusTone = toneMap({ active: 'success', away: 'warning', offline: 'neutral' });
 	let load = $state([72]);
-	const loadTone = $derived(thresholdTone(load[0], { warning: 70, danger: 85 }));
+	let loadTone = $derived(thresholdTone(load[0], { warning: 70, danger: 85 }));
 
 	// --- data ----------------------------------------------------------------------------
 	const teams = tally(PEOPLE, 'team');
@@ -187,7 +188,7 @@
 		searched = query;
 	}, 300);
 
-	const formatRows = $derived([
+	let formatRows = $derived([
 		['money(1234.5)', money(1234.5)],
 		['money(1234.5, { whole: true })', money(1234.5, { whole: true })],
 		[
@@ -205,27 +206,28 @@
 	]);
 </script>
 
-<Seo
-	title="Svelte 5 state, form and data helpers — Vital UI"
-	description="Rune-based helpers for lists, forms, overlays, async actions, validation and formatting, each with a live example and its code."
-/>
+<Seo title={t('helpers.svelte5HelpersForms')} description={t('helpers.typedSvelte5Rune')} />
 
 <SectionHeader
+	as="h1"
 	label="Vital UI"
-	title="Data & logic helpers"
-	description="Components are half of a UI. These helpers cover the other half — lists, forms, dialogs, async calls, formatting — so the code around the components stays short, typed and free of the usual bugs. Everything ships from the same barrel."
+	title={t('helpers.svelte5DataAnd')}
+	description={t('helpers.componentsAreHalfOf')}
 />
 
 <Callout color="primary">
 	{#snippet icon()}<Icon name="fa-circle-info" size="sm" />{/snippet}
-	Rune helpers return an object with accessors: read <Code>view.visible</Code>, bind
-	<Code>view.query</Code>, never destructure. They work inside a component or at module level as a
-	shared store, and none of them uses an <Code>$effect</Code>. The pages under <Code
-		>/demo/pages</Code
-	> are built entirely on them.
+	{t('helpers.runeHelpersReturnAn')}
+	<Code>view.visible</Code>,
+	{t('helpers.bind')}
+	<Code>view.query</Code>{t('helpers.neverDestructureTheyWork')}
+	<Code>$effect</Code>{t('helpers.thePagesUnder')}
+	<Code>/demo/pages</Code>
+	{t('helpers.areBuiltEntirelyOn')}
 </Callout>
 
 <DemoSection
+	id="collection"
 	title="createCollection"
 	description="A keyed reactive list: get, add, update, remove, count and sum without a single find(x => x.id === id)."
 >
@@ -241,7 +243,7 @@
 					<FlexRow gap="3xs">
 						<Input
 							bind:value={newTask}
-							placeholder="New task"
+							placeholder={t('helpers.newTask')}
 							size="sm"
 							class="flex-1"
 							onkeydown={(e) => {
@@ -257,7 +259,7 @@
 							<FlexRow justify="between" gap="3xs">
 								<Checkbox
 									checked={task.done}
-									onchange={() => tasks.update(task.id, (t) => ({ done: !t.done }))}
+									onchange={() => tasks.update(task.id, (x) => ({ done: !x.done }))}
 								>
 									<Text as="span" size="sm" color={task.done ? 'subtle' : 'neutral'}
 										>{task.title}</Text
@@ -266,7 +268,7 @@
 								<FlexRow gap="3xs">
 									<Tag size="sm">{task.estimate}h</Tag>
 									<IconButton
-										aria-label="Remove {task.title}"
+										aria-label={t('helpers.remove', { title: task.title })}
 										size="xs"
 										onclick={() => tasks.remove(task.id)}
 									>
@@ -278,9 +280,12 @@
 					</FlexCol>
 					<FlexRow gap="3xs" wrap>
 						<Badge size="sm" color="success"
-							>{tasks.count((t) => t.done)} of {tasks.size} done</Badge
+							>{t('helpers.ofDone', {
+								done: tasks.count((x) => x.done),
+								total: tasks.size
+							})}</Badge
 						>
-						<Badge size="sm">{tasks.sum('estimate')}h estimated</Badge>
+						<Badge size="sm">{t('helpers.hEstimated', { hours: tasks.sum('estimate') })}</Badge>
 						<Button variant="link" size="xs" onclick={tasks.reset}>Reset</Button>
 					</FlexRow>
 				</FlexCol>
@@ -291,6 +296,7 @@
 </DemoSection>
 
 <DemoSection
+	id="overlay"
 	title="createOverlay"
 	description="One object for a Dialog or Drawer and the thing it is about. bind:open keeps it in sync when the user closes with Escape or the backdrop."
 >
@@ -316,6 +322,7 @@
 </DemoSection>
 
 <DemoSection
+	id="form"
 	title="createForm + validation rules"
 	description="Values, errors and touched state in one place. Errors only show after the first submit; the rules are plain functions you can reuse and compose."
 >
@@ -328,7 +335,7 @@
 		<Card class="self-start">
 			<CardBody>
 				<FlexCol gap="md">
-					<Field label="Service name" error={form.error('name')}>
+					<Field label={t('helpers.serviceName')} error={form.error('name')}>
 						{#snippet children(id)}<Input
 								{id}
 								bind:value={form.values.name}
@@ -337,7 +344,7 @@
 								class="font-mono"
 							/>{/snippet}
 					</Field>
-					<Field label="Owner email" error={form.error('email')}>
+					<Field label={t('helpers.ownerEmail')} error={form.error('email')}>
 						{#snippet children(id)}<Input
 								{id}
 								type="email"
@@ -345,7 +352,7 @@
 								invalid={form.invalid('email')}
 							/>{/snippet}
 					</Field>
-					<Field label="Port" error={form.error('port')} class="w-40">
+					<Field label={t('helpers.port')} error={form.error('port')} class="w-40">
 						{#snippet children(id)}<Input
 								{id}
 								inputmode="numeric"
@@ -358,9 +365,9 @@
 						<Button size="sm" onclick={form.submit}>Register</Button>
 						<Button size="sm" variant="ghost" onclick={() => form.reset()}>Reset</Button>
 						<Badge size="sm" color={form.valid ? 'success' : 'warning'}
-							>{form.valid ? 'valid' : 'invalid'}</Badge
+							>{form.valid ? t('helpers.valid') : t('helpers.invalid')}</Badge
 						>
-						{#if form.dirty}<Badge size="sm" color="info">dirty</Badge>{/if}
+						{#if form.dirty}<Badge size="sm" color="info">{t('helpers.dirty')}</Badge>{/if}
 					</FlexRow>
 				</FlexCol>
 			</CardBody>
@@ -370,13 +377,19 @@
 </DemoSection>
 
 <DemoSection
+	id="list-view"
 	title="createListView"
 	description="Search, filters, sort and pagination over any reactive source. The page goes back to 1 whenever the result set changes — derived, not effected."
 >
 	<FlexCol gap="md">
 		<Card>
 			<FlexRow gap="3xs" wrap class="px-md py-xs border-b border-line">
-				<SearchInput bind:value={view.query} size="sm" placeholder="Name or email" class="w-56" />
+				<SearchInput
+					bind:value={view.query}
+					size="sm"
+					placeholder={t('helpers.nameOrEmail')}
+					class="w-56"
+				/>
 				<GroupChips bind:value={view.filters.team}>
 					<GroupChip value="all">All</GroupChip>
 					<GroupChip value="platform">Platform</GroupChip>
@@ -384,7 +397,9 @@
 					<GroupChip value="growth">Growth</GroupChip>
 				</GroupChips>
 				<Spacer />
-				<Text as="span" size="xs" color="subtle">{view.count} of {view.total}</Text>
+				<Text as="span" size="xs" color="subtle"
+					>{t('helpers.of', { count: view.count, total: view.total })}</Text
+				>
 				{#if view.active > 0}
 					<Button variant="link" size="xs" onclick={view.reset}>Reset</Button>
 				{/if}
@@ -437,7 +452,9 @@
 				</tbody>
 			</Table>
 			<FlexRow justify="between" class="px-md py-xs border-t border-line">
-				<Text size="xs" color="subtle">Page {view.page} of {view.pageCount}</Text>
+				<Text size="xs" color="subtle"
+					>{t('helpers.pageOf', { page: view.page, pages: view.pageCount })}</Text
+				>
 				<Pagination bind:page={view.page} total={view.pageCount} size="sm" />
 			</FlexRow>
 		</Card>
@@ -446,6 +463,7 @@
 </DemoSection>
 
 <DemoSection
+	id="action"
 	title="createAction"
 	description="An async operation with loading, error and result, and a concurrency policy — declared in one object: `run` is the work, `onSuccess` and `onError` are what happens when it is over — you call `toast` there yourself, like anywhere else. Both receive the arguments `run()` was given. The AbortSignal `run` receives stops a restarted or cancelled call cleanly."
 >
@@ -473,16 +491,18 @@
 					<FlexRow gap="3xs" wrap>
 						<Badge size="sm">{plural(save.runs, 'run')}</Badge>
 						{#if save.result}
-							<Badge size="sm" color="success">saved {shortDateTime(save.result)}</Badge>
+							<Badge size="sm" color="success"
+								>{t('helpers.saved', { date: shortDateTime(save.result) })}</Badge
+							>
 						{/if}
 						{#if publish.error}
 							<Badge size="sm" color="danger">{String(publish.error)}</Badge>
 						{/if}
 					</FlexRow>
 					<Text size="xs" color="muted"
-						>Click Save twice quickly: the first run is aborted and only one toast shows (<Code
-							>concurrent: 'restart'</Code
-						>).</Text
+						>{t('helpers.clickSaveTwiceQuickly')}<Code>concurrent: 'restart'</Code>{t(
+							'helpers.text'
+						)}</Text
 					>
 				</FlexCol>
 			</CardBody>
@@ -492,6 +512,7 @@
 </DemoSection>
 
 <DemoSection
+	id="log"
 	title="createLog"
 	description="A reactive ring buffer for event feeds: push to the front, the oldest entries fall off."
 >
@@ -512,7 +533,7 @@
 						<Badge size="sm">{events.size} / 5</Badge>
 					</FlexRow>
 					{#if events.size === 0}
-						<Text size="sm" color="subtle">Nothing yet.</Text>
+						<Text size="sm" color="subtle">{t('helpers.nothingYet')}</Text>
 					{:else}
 						<FlexCol gap="3xs">
 							{#each events.items as entry, i (entry)}
@@ -530,6 +551,7 @@
 </DemoSection>
 
 <DemoSection
+	id="tones"
 	title="Tones"
 	description="Decide once how a status maps to a colour, then reuse it in every Badge, StatusPill and Progress. Typed: the result is exactly the set of tones you wrote."
 >
@@ -568,6 +590,7 @@
 </DemoSection>
 
 <DemoSection
+	id="format"
 	title="Format"
 	description="Money, sizes, ages and dates. Pure, locale-aware, safe on the server; the Intl formatters are cached."
 >
@@ -579,7 +602,10 @@
 	>
 		<Card class="self-start">
 			<Table size="sm">
-				<thead><Tr><Th>Expression</Th><Th align="end">Result</Th></Tr></thead>
+				<thead
+					><Tr><Th>{t('helpers.expression')}</Th><Th align="end">{t('helpers.result')}</Th></Tr
+					></thead
+				>
 				<tbody>
 					{#each formatRows as [expression, result] (expression)}
 						<Tr>
@@ -595,6 +621,7 @@
 </DemoSection>
 
 <DemoSection
+	id="data"
 	title="Data"
 	description="Totals, averages, groups and partitions with a key or a picker function — readable in a getter, no reduce."
 >
@@ -624,6 +651,7 @@
 </DemoSection>
 
 <DemoSection
+	id="timing"
 	title="Timing"
 	description="Timers that are no-ops on the server, return their disposer and cancel cleanly."
 >
@@ -638,13 +666,15 @@
 				<FlexCol gap="2xs">
 					<Input
 						bind:value={typed}
-						placeholder="Type to search…"
+						placeholder={t('helpers.typeToSearch')}
 						size="sm"
 						oninput={(e) => search(e.currentTarget.value)}
 					/>
 					<FlexRow gap="3xs" wrap>
-						<Badge size="sm">typed: {typed || '—'}</Badge>
-						<Badge size="sm" color="primary">searched (300 ms later): {searched || '—'}</Badge>
+						<Badge size="sm">{t('helpers.typed', { value: typed || '—' })}</Badge>
+						<Badge size="sm" color="primary"
+							>{t('helpers.searched300MsLater', { value: searched || '—' })}</Badge
+						>
 					</FlexRow>
 				</FlexCol>
 			</CardBody>
@@ -654,6 +684,7 @@
 </DemoSection>
 
 <DemoSection
+	id="toast"
 	title="Toast shorthands"
 	description="One call per toast type; the object form stays available."
 >
@@ -671,7 +702,7 @@
 						color="success"
 						onclick={() =>
 							toast.success({
-								title: 'You sent an invitation',
+								title: t('helpers.youSentAnInvitation'),
 								description: 'ada@acme.co'
 							})}>success</Button
 					>
@@ -680,7 +711,7 @@
 						variant="outline"
 						onclick={() =>
 							toast.info({
-								title: 'You are signed out'
+								title: t('helpers.youAreSignedOut')
 							})}>info</Button
 					>
 					<Button
@@ -688,7 +719,7 @@
 						variant="outline"
 						onclick={() =>
 							toast.warning({
-								title: 'Check the highlighted fields'
+								title: t('helpers.checkTheHighlightedFields')
 							})}>warning</Button
 					>
 					<Button
@@ -696,8 +727,8 @@
 						variant="danger"
 						onclick={() =>
 							toast.danger({
-								title: 'You cannot delete this node',
-								description: 'The autoscaler owns it.'
+								title: t('helpers.youCannotDeleteThis'),
+								description: t('common.theAutoscalerOwnsIt')
 							})}>danger</Button
 					>
 				</FlexRow>

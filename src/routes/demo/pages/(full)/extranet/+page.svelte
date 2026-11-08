@@ -86,8 +86,8 @@
 		}
 	);
 
-	const currentView = $derived(VIEWS.find((v) => v.value === view) ?? VIEWS[0]);
-	const unread = $derived(notifications.count((n) => n.unread));
+	let currentView = $derived(VIEWS.find((v) => v.value === view) ?? VIEWS[0]);
+	let unread = $derived(notifications.count((n) => n.unread));
 
 	function navigate(next: View) {
 		view = next;
@@ -141,8 +141,8 @@
 </script>
 
 <Seo
-	title="{currentView.label} — Acme client portal"
-	description="Acme client portal built from Vital UI: overview, projects, invoices, tickets and documents, with a command palette and drawers."
+	title="Svelte 5 Client Portal Example — Vital UI"
+	description="Acme, a client portal built from Vital UI components: sidebar app shell, overview dashboard, projects, invoices table, support tickets and documents with upload and delete flows."
 />
 
 {#snippet brand()}

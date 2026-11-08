@@ -188,11 +188,11 @@
 
 	const verifyDialog = createOverlay();
 
-	const countryLabel = $derived(
+	let countryLabel = $derived(
 		COUNTRIES.find((c) => c.value === shipping.values.country)?.label ?? shipping.values.country
 	);
-	const shippingLabel = $derived(cart.shippingMethod.name);
-	const totals = $derived<Receipt>(
+	let shippingLabel = $derived(cart.shippingMethod.name);
+	let totals = $derived<Receipt>(
 		receipt ?? {
 			subtotal: cart.subtotal,
 			discount: cart.discount,
@@ -203,7 +203,7 @@
 		}
 	);
 
-	const paymentSummary = $derived.by(() => {
+	let paymentSummary = $derived.by(() => {
 		if (payment.values.method === 'card') {
 			return `Card ending ${digitsOf(payment.values.number).slice(-4)}`;
 		}
@@ -211,7 +211,7 @@
 		return PAYMENT_LABELS[payment.values.method];
 	});
 
-	const shipToSummary = $derived.by(() => {
+	let shipToSummary = $derived.by(() => {
 		const v = shipping.values;
 		const street = v.apartment ? `${v.address}, ${v.apartment}` : v.address;
 
@@ -267,6 +267,7 @@
 	title="Checkout — Aurel Store"
 	description="A four-step checkout built from Vital UI: contact, delivery, payment and OTP verification."
 	noindex
+	nofollow
 />
 
 <Section padding="sm">

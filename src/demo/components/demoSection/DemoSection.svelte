@@ -2,6 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import { Code, Collapsible, Heading, Icon, Text } from '$lib';
 	import { cn } from '$lib/utils/cn';
+	import { t } from '../../i18n';
 	import { CodePreview } from '../codePreview';
 	import { PreviewCanvas } from '../previewCanvas';
 	import {
@@ -12,6 +13,8 @@
 
 	interface Props {
 		title: string;
+		/** Anchor the section can be linked by: `/demo/helpers#list-view`. */
+		id?: string;
 		description?: string;
 		/** Drops the padding around the content, for examples that run edge to edge. */
 		flush?: boolean;
@@ -21,20 +24,30 @@
 		children?: Snippet;
 	}
 
-	const { title, description, flush = false, source, class: className, children }: Props = $props();
+	const {
+		title,
+		id,
+		description,
+		flush = false,
+		source,
+		class: className,
+		children
+	}: Props = $props();
 
 	// Descriptions name props between backticks, the way every demo file already writes them.
 	// Splitting on the backtick leaves the code spans at the odd positions.
-	const prose = $derived(
-		(description ?? '').split('`').map((text, index) => ({ text, isCode: index % 2 === 1 }))
+	let prose = $derived(
+		(description ? t(description) : '')
+			.split('`')
+			.map((text, index) => ({ text, isCode: index % 2 === 1 }))
 	);
 
 	let sourceShown = $state(false);
 </script>
 
-<section class="flex flex-col gap-2xs">
+<section {id} class="flex flex-col gap-2xs scroll-mt-20">
 	<div class="flex flex-col gap-3xs">
-		<Heading level={3} size="sm">{title}</Heading>
+		<Heading level={3} size="sm">{t(title)}</Heading>
 		{#if description}
 			<Text size="sm" color="muted">
 				{#each prose as { text, isCode }, index (index)}{#if isCode}<Code>{text}</Code

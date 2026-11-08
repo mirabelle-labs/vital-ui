@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Icon, SearchInput, SectionHeader, Tab, TabList, Tabs, Text } from '$lib';
+	import { href, t } from '$demo/i18n';
+	import { Icon, Link, SearchInput, SectionHeader, Tab, TabList, Tabs, Text } from '$lib';
 	import {
 		Seo,
 		TokenTable,
@@ -15,28 +16,39 @@
 	let activeId = $state(tokenFamilies[0]?.id ?? '');
 
 	// Narrowed once, read by the tabs and by the table: the counts say where the matches are.
-	const narrowed = $derived(tokenFamilies.map((family) => narrowFamily(family, query)));
-	const shown = $derived(narrowed.find((family) => family.id === activeId));
+	let narrowed = $derived(tokenFamilies.map((family) => narrowFamily(family, query)));
+	let shown = $derived(narrowed.find((family) => family.id === activeId));
 	const totalTokens = tokenFamilies.reduce((sum, family) => sum + tokenTotal(family), 0);
-	const matches = $derived(narrowed.reduce((sum, family) => sum + tokenTotal(family), 0));
+	let matches = $derived(narrowed.reduce((sum, family) => sum + tokenTotal(family), 0));
 </script>
 
 <Seo
-	title="Design tokens: colour, spacing, radius, elevation — Vital UI"
-	description="Every design token of Vital UI, read live from the stylesheets: {totalTokens} tokens for colour, type, spacing, radius, elevation, layers and motion, in light and dark."
+	title={t('tokens.svelte5DesignTokens')}
+	description={t('tokens.allDesignTokensOf', { totalTokens })}
 />
 
 <SectionHeader
-	label="Design system"
-	title="Tokens"
-	description="{matches} tokens read from src/lib/tokens. Click one to copy how it is written."
+	as="h1"
+	label={t('common.designSystem')}
+	title={t('tokens.svelte5DesignTokens2')}
+	description={t('tokens.tokensReadFromSrc', {
+		matches
+	})}
 >
 	{#snippet actions()}
 		<div class="w-72 max-w-full">
-			<SearchInput bind:value={query} placeholder="danger, hover, primary…" size="sm" />
+			<SearchInput bind:value={query} placeholder={t('tokens.dangerHoverPrimary')} size="sm" />
 		</div>
 	{/snippet}
 </SectionHeader>
+
+<nav aria-label={t('tokens.tokenFamilies')} class="flex flex-wrap gap-x-md gap-y-2xs">
+	{#each tokenFamilies as family (family.id)}
+		<Link href={href(`/demo/tokens/${family.id}`)}
+			>{t('tokens.tokens', { title: t(family.title) })}</Link
+		>
+	{/each}
+</nav>
 
 <!-- Sticks under the demo header, so the tabs stay within reach down a long scale. -->
 <div class="sticky top-16 z-raised -mx-md px-md lg:-mx-xl lg:px-xl bg-page border-b border-line">
@@ -44,7 +56,7 @@
 		<TabList>
 			{#each narrowed as family (family.id)}
 				<Tab value={family.id}>
-					{family.title}
+					{t(family.title)}
 					<span class="ms-3xs text-2xs text-fg-subtle">{tokenTotal(family)}</span>
 				</Tab>
 			{/each}
@@ -57,6 +69,6 @@
 {:else}
 	<div class="flex items-center gap-2xs text-fg-subtle">
 		<Icon name="fa-magnifying-glass" size="sm" />
-		<Text size="sm" color="subtle">No token matches in this family.</Text>
+		<Text size="sm" color="subtle">{t('tokens.noTokenMatchesIn')}</Text>
 	</div>
 {/if}

@@ -1,29 +1,24 @@
 <script lang="ts">
 	import { SectionHeader } from '$lib';
-	import { ComponentGrid, Seo, breadcrumbList } from '$demo';
+	import { ComponentGrid, Seo, breadcrumbList, categoryMeta } from '$demo';
+	import { t } from '$demo/i18n';
 	import type { PageData } from './$types';
 
 	const { data }: { data: PageData } = $props();
 
-	const seoDescription = $derived(
-		`${data.category.description} ${data.category.components.length} components, each with a live playground and copy-paste code.`
-	);
+	let meta = $derived(categoryMeta(data.category));
 </script>
 
 <Seo
-	title="{data.category.label} components for Svelte 5 — Vital UI"
-	description={seoDescription}
+	title={meta.title}
+	description={meta.description}
 	jsonLd={breadcrumbList([
 		{ name: 'Vital UI', path: '/' },
-		{ name: 'Components', path: '/demo' },
-		{ name: data.category.label, path: `/demo/${data.category.slug}` }
+		{ name: t('common.components'), path: '/demo' },
+		{ name: t(data.category.label), path: `/demo/${data.category.slug}` }
 	])}
 />
 
-<SectionHeader
-	label="Category"
-	title={data.category.label}
-	description={data.category.description}
-/>
+<SectionHeader as="h1" label={t('docs.category')} title={meta.h1} description={meta.intro} />
 
 <ComponentGrid category={data.category} />

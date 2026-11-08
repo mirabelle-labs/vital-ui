@@ -85,9 +85,9 @@
 	const MAGIC_LINK_MS = 900;
 	const SALES_REPLY_MS = 700;
 
-	const dashboard = $derived(DASHBOARD[range]);
+	let dashboard = $derived(DASHBOARD[range]);
 	/** Enterprise is sold, not signed up for: the band below turns into a sales conversation. */
-	const salesLed = $derived(chosenPlan !== null && chosenPlan.monthly === null);
+	let salesLed = $derived(chosenPlan !== null && chosenPlan.monthly === null);
 
 	// A fake sign-up call: `startWorkspace.loading` drives the button spinner.
 	const startWorkspace = createAction({
@@ -119,7 +119,7 @@
 		}
 	});
 
-	const sending = $derived(salesLed ? requestCall.loading : startWorkspace.loading);
+	let sending = $derived(salesLed ? requestCall.loading : startWorkspace.loading);
 	const validEmail = compose(required('Add your email address'), emailRule());
 
 	function getStarted() {
@@ -156,8 +156,8 @@
 </script>
 
 <Seo
-	title="Orbit — Product analytics for engineering teams"
-	description="Orbit, a SaaS landing page built only from Vital UI components: sticky navbar, live dashboard hero, pricing toggle, FAQ and footer."
+	title="Svelte 5 SaaS Landing Page Example — Vital UI"
+	description="Orbit, a SaaS landing page built only from Vital UI components: sticky navbar, live analytics dashboard hero, pricing toggle, FAQ accordion and footer."
 />
 
 {#snippet brand()}

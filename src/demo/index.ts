@@ -31,11 +31,20 @@ export { themeStore } from './theme';
 export { toasterPositionStore, type ToasterPosition } from './toaster';
 export { createCopyFeedback, type CopyFeedback } from './utils';
 export {
+	HELPERS_FOR,
+	HELPER_ANCHORS,
 	Seo,
 	SITE,
 	absoluteUrl,
 	breadcrumbList,
+	categoryMeta,
 	clampDescription,
-	softwareLibrary,
-	webSite
+	componentMeta,
+	displayName,
+	isIndexable,
+	relatedComponents,
+	sitemapPaths,
+	sitemapXml,
+	homeJsonLd
 } from './seo';
+export type { CategoryMeta, PageMeta } from './seo';

@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Seo } from '$demo';
+	import { Seo, allComponents, componentHref } from '$demo';
+	import { href, t } from '$demo/i18n';
 	import {
 		SectionHeader,
 		Grid,
@@ -17,23 +18,26 @@
 		FlexCol
 	} from '$lib';
 	import { PAGES } from './pages';
+
+	/** The component page of a family the example names, when the registry has one. */
+	function hrefOf(name: string): string | undefined {
+		const match = allComponents.find(({ component }) => component.name === name);
+		return match ? componentHref(match.category.slug, match.component.slug) : undefined;
+	}
 </script>
 
-<Seo
-	title="Example pages built with Vital UI"
-	description="Complete pages made only from Vital UI components: a SaaS landing, a shop with checkout, a client portal and a Kubernetes console."
-/>
+<Seo title={t('pages.svelte5ExamplePages')} description={t('pages.fourFullSvelte5')} />
 
 <SectionHeader
+	as="h1"
 	label="Vital UI"
-	title="Real-world pages"
-	description="Complete pages assembled only from library components — no custom CSS, no bespoke markup beyond what the components document. Open one to see the system under real load: full-bleed layouts, dense app shells, forms with state, dark mode."
+	title={t('pages.svelte5ExamplePages2')}
+	description={t('pages.completePagesAssembledOnly')}
 />
 
 <Callout color="primary">
 	{#snippet icon()}<Icon name="fa-circle-info" size="sm" />{/snippet}
-	Pages open full-screen, outside the demo shell. A small pill at the bottom of every page brings you
-	back here and toggles the theme.
+	{t('pages.pagesOpenFullScreen')}
 </Callout>
 
 <Grid cols={1} colsMd={2} colsLg={3} gap="md">
@@ -46,14 +50,21 @@
 							<Icon name={entry.icon} size="sm" />
 						</IconBlock>
 						<FlexCol gap="none" class="min-w-0 flex-1">
-							<Heading level={2} size="sm">{entry.title}</Heading>
-							<Text size="xs" color="subtle">{entry.tagline}</Text>
+							<Heading level={2} size="sm">{t(entry.title)}</Heading>
+							<Text size="xs" color="subtle">{t(entry.tagline)}</Text>
 						</FlexCol>
 					</FlexRow>
-					<Text size="sm" color="muted">{entry.description}</Text>
+					<Text size="sm" color="muted">{t(entry.description)}</Text>
 					<FlexRow gap="3xs" wrap>
 						{#each entry.uses as name (name)}
-							<Tag size="sm">{name}</Tag>
+							{@const target = hrefOf(name)}
+							{#if target}
+								<a href={href(target)} class="rounded-inline focus-ring"
+									><Tag size="sm">{name}</Tag></a
+								>
+							{:else}
+								<Tag size="sm">{name}</Tag>
+							{/if}
 						{/each}
 					</FlexRow>
 				</FlexCol>
@@ -61,13 +72,13 @@
 			<CardFooter justify="start">
 				{#if entry.links}
 					{#each entry.links as link, i (link.href)}
-						<Button size="sm" variant={i === 0 ? 'primary' : 'outline'} href={link.href}
-							>{link.label}</Button
+						<Button size="sm" variant={i === 0 ? 'primary' : 'outline'} href={href(link.href)}
+							>{t(link.label)}</Button
 						>
 					{/each}
 				{:else}
-					<Button size="sm" href={entry.href}>
-						Open page
+					<Button size="sm" href={href(entry.href)}>
+						{t('pages.openPage')}
 						<Icon name="fa-arrow-up-right-from-square" size="sm" />
 					</Button>
 				{/if}

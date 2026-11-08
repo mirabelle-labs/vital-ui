@@ -89,20 +89,20 @@
 			})
 	});
 
-	const node = $derived(selectedNode ? cluster.node(selectedNode) : undefined);
-	const currentApp = $derived.by(() => {
+	let node = $derived(selectedNode ? cluster.node(selectedNode) : undefined);
+	let currentApp = $derived.by(() => {
 		if (!appDrawer.item) {
 			return null;
 		}
 
 		return cluster.appByKey(appDrawer.item) ?? null;
 	});
-	const controlPlane = $derived(cluster.nodes.filter((n) => n.roles.includes('control-plane')));
-	const workers = $derived(cluster.nodes.filter((n) => !n.roles.includes('control-plane')));
-	const degradedApps = $derived(
+	let controlPlane = $derived(cluster.nodes.filter((n) => n.roles.includes('control-plane')));
+	let workers = $derived(cluster.nodes.filter((n) => !n.roles.includes('control-plane')));
+	let degradedApps = $derived(
 		cluster.apps.filter((a) => cluster.statusOf(a) === 'Degraded').length
 	);
-	const viewLabel = $derived(VIEW_LABELS[view]);
+	let viewLabel = $derived(VIEW_LABELS[view]);
 
 	function navigate(next: View) {
 		view = next;
@@ -264,8 +264,8 @@
 </script>
 
 <Seo
-	title="{node ? node.name : viewLabel} — {CLUSTER.name}"
-	description="A Kubernetes admin console built from Vital UI: node sidebar, gauges, applications, YAML editor and dialogs."
+	title="Svelte 5 Kubernetes Dashboard UI — Vital UI"
+	description="A Kubernetes admin console built from Vital UI components: node sidebar, usage gauges, applications you can scale and restart, services, ingress, events and a YAML editor."
 />
 <svelte:window onkeydown={onKeydown} />
 

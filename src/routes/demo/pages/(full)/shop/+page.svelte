@@ -50,13 +50,13 @@
 	const filtersDrawer = createOverlay();
 
 	// The URL is the source of truth for the search and the category: the navbar drives both. A prerender has no query string.
-	const query = $derived((browser ? page.url.searchParams.get('q') : null)?.toLowerCase() ?? '');
-	const urlCategory = $derived(browser ? page.url.searchParams.get('category') : null);
+	let query = $derived((browser ? page.url.searchParams.get('q') : null)?.toLowerCase() ?? '');
+	let urlCategory = $derived(browser ? page.url.searchParams.get('category') : null);
 
 	// Writable derived: a navbar link selects one category, the checkboxes then override it locally.
 	let selectedCategories = $derived<Category[]>(categoriesFromUrl(urlCategory));
 
-	const catalogue = $derived.by(() => {
+	let catalogue = $derived.by(() => {
 		return PRODUCTS.filter((product) => {
 			const inCategory =
 				selectedCategories.length === 0 || selectedCategories.includes(product.category);
@@ -98,11 +98,11 @@
 		pageSize: 9
 	});
 
-	const activeFilters = $derived(view.active + selectedCategories.length);
-	const sort = $derived(view.sort ?? 'featured');
-	const sortLabel = $derived(SORT_OPTIONS.find((o) => o.value === sort)?.label ?? 'Featured');
+	let activeFilters = $derived(view.active + selectedCategories.length);
+	let sort = $derived(view.sort ?? 'featured');
+	let sortLabel = $derived(SORT_OPTIONS.find((o) => o.value === sort)?.label ?? 'Featured');
 
-	const title = $derived.by(() => {
+	let title = $derived.by(() => {
 		if (selectedCategories.length === 1) {
 			return CATEGORIES.find((c) => c.value === selectedCategories[0])?.label ?? 'All products';
 		}
@@ -151,8 +151,8 @@
 </script>
 
 <Seo
-	title="{title} — Aurel Store"
-	description="Aurel Store, a complete shop built from Vital UI: filtered listing, product gallery, cart drawer and a four-step checkout."
+	title="Svelte 5 E-commerce UI Example — Vital UI"
+	description="Aurel Store, a fictional shop built from Vital UI components: filtered product listing, pagination, cart drawer and a four-step checkout with OTP verification."
 />
 
 {#snippet filters()}
