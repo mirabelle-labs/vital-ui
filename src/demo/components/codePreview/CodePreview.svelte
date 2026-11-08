@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '../../i18n';
 	import { Button, CodeBlock, Icon } from '$lib';
 	import { cn } from '$lib/utils/cn';
 	import { createCopyFeedback } from '../../utils';
@@ -19,7 +20,7 @@
 	const { code, lang = 'svelte', bare = false, class: className }: Props = $props();
 
 	const feedback = createCopyFeedback();
-	const justCopied = $derived(feedback.recent === code);
+	let justCopied = $derived(feedback.recent === code);
 </script>
 
 <div class={cn(codePreviewVariants({ bare }), className)}>
@@ -27,7 +28,7 @@
 		<Button
 			variant="ghost"
 			size="xs"
-			aria-label={justCopied ? 'Copied' : 'Copy code'}
+			aria-label={justCopied ? t('components.copied') : t('components.copyCode')}
 			class="absolute end-2xs top-2xs z-raised"
 			onclick={() => feedback.copy(code)}
 		>
@@ -38,7 +39,7 @@
 			<span class={codePreviewLangVariants()}>{lang}</span>
 			<Button variant="ghost" size="xs" onclick={() => feedback.copy(code)}>
 				<Icon name={justCopied ? 'fa-check' : 'fa-copy'} size="sm" />
-				{justCopied ? 'Copied' : 'Copy'}
+				{justCopied ? t('components.copied') : t('components.copy')}
 			</Button>
 		</div>
 	{/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '../../i18n';
 	import CopyTarget from './CopyTarget.svelte';
 	import TokenValue from './TokenValue.svelte';
 	import type { TokenViewProps } from './viewProps';
@@ -12,7 +13,7 @@
 		<CopyTarget
 			text={token.utility}
 			{copier}
-			title={token.comment}
+			title={token.comment ? t(token.comment) : undefined}
 			class="flex flex-col items-center gap-2xs p-2xs transition-opacity hover:opacity-80"
 		>
 			<span

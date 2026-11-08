@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { toColorRows } from '../../tokens';
+	import { t } from '../../i18n';
 	import CopyTarget from './CopyTarget.svelte';
 	import type { TokenViewProps } from './viewProps';
 
 	const { section, copier }: TokenViewProps = $props();
 
-	const rows = $derived(toColorRows(section.entries));
+	let rows = $derived(toColorRows(section.entries));
 </script>
 
 <!-- A row per role with its variants joined into one strip, so a scale reads as a scale. -->
@@ -26,7 +27,7 @@
 						<span
 							class="block truncate border-t border-line bg-surface px-3xs py-4xs text-center text-2xs text-fg-subtle"
 						>
-							{copier.recent === token.utility ? 'copied' : step}
+							{copier.recent === token.utility ? t('components.copied2') : step}
 						</span>
 					</CopyTarget>
 				{/each}

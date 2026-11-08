@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '../../i18n';
 	import CopyTarget from './CopyTarget.svelte';
 	import TokenValue from './TokenValue.svelte';
 	import type { TokenViewProps } from './viewProps';
@@ -16,8 +17,8 @@
 			style="box-shadow: var(--{token.property})"
 		>
 			<code class="font-mono text-sm text-fg">{token.utility}</code>
-			<span class="text-xs text-fg-muted">{token.comment ?? ''}</span>
-			<TokenValue {token} {copier} label="click to copy" />
+			<span class="text-xs text-fg-muted">{token.comment ? t(token.comment) : ''}</span>
+			<TokenValue {token} {copier} label={t('components.clickToCopy')} />
 		</CopyTarget>
 	{/each}
 </div>

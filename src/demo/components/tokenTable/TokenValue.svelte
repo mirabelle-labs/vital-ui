@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { cn } from '$lib/utils/cn';
+	import { t } from '../../i18n';
 	import type { ThemeToken } from '../../tokens';
 	import type { CopyFeedback } from '../../utils';
 	import { tokenValueVariants, type TokenValueVariants } from './variants';
@@ -17,5 +18,5 @@
 </script>
 
 <span class={cn(tokenValueVariants({ pinned }), className)}>
-	{copier.recent === token.utility ? 'copied' : (label ?? token.value)}
+	{copier.recent === token.utility ? t('components.copied2') : (label ?? token.value)}
 </span>

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import { Heading, Text } from '$lib';
+	import { t } from '../../i18n';
 	import type { TokenFamily, TokenView } from '../../tokens';
 	import type { CopyFeedback } from '../../utils';
 	import CornerSamples from './CornerSamples.svelte';
@@ -25,16 +26,16 @@
 		plain: PlainRows
 	} satisfies Record<TokenView, Component<TokenViewProps>>;
 
-	const View = $derived(views[family.view]);
+	let View = $derived(views[family.view]);
 </script>
 
 <section class="flex flex-col gap-md">
-	<Text size="sm" color="muted">{family.blurb}</Text>
+	<Text size="sm" color="muted">{t(family.blurb)}</Text>
 
 	{#each family.sections as section (section.title)}
 		<div class="flex flex-col gap-2xs">
 			{#if family.sections.length > 1}
-				<Heading level={3} size="xs" weight="semibold" color="subtle">{section.title}</Heading>
+				<Heading level={3} size="xs" weight="semibold" color="subtle">{t(section.title)}</Heading>
 			{/if}
 			<View {section} {copier} />
 		</div>

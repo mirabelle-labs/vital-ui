@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '../../i18n';
 	import CopyTarget from './CopyTarget.svelte';
 	import TokenValue from './TokenValue.svelte';
 	import { tokenListVariants, tokenNameVariants, tokenRowVariants } from './variants';
@@ -13,7 +14,7 @@
 		<CopyTarget
 			text={token.utility}
 			{copier}
-			title={token.comment}
+			title={token.comment ? t(token.comment) : undefined}
 			class={tokenRowVariants({ align: 'center' })}
 		>
 			<code class={tokenNameVariants()}>{token.utility}</code>

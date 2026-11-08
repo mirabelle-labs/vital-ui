@@ -75,7 +75,9 @@
 	import { compose, email as emailRule, required } from '$lib/validation';
 	import { toneMap } from '$lib/data';
 	import { money } from '$lib/format';
-	import { Seo, allComponents, categories, softwareLibrary, themeStore, webSite } from '$demo';
+	import { href, t } from '$demo/i18n';
+	import { GithubLink, LanguageSwitch, Seo } from '$demo';
+	import { allComponents, categories, homeJsonLd, themeStore } from '$demo';
 	import { PAGES } from './demo/pages/pages';
 	import {
 		COMPONENT_CODE,
@@ -139,7 +141,7 @@
 		scale: 'Scale — $60 / seat'
 	};
 
-	const seatCost = $derived(seats[0] * 24);
+	let seatCost = $derived(seats[0] * 24);
 
 	const validEmail = compose(required('Enter an email address'), emailRule());
 
@@ -148,46 +150,46 @@
 
 		if (problem) {
 			toast.warning({
-				title: problem,
-				description: 'Everything on this page is a real component.'
+				title: t(problem),
+				description: t('landing.everythingOnThisPage')
 			});
 			return;
 		}
 
 		toast.success({
-			title: 'You are not on any list',
-			description: `This page is the library, not a form — ${email} goes nowhere.`
+			title: t('landing.youAreNotOn'),
+			description: t('landing.thisPageIsThe', { email })
 		});
 		email = '';
 	}
 
 	/** The drawer and the palette share one jump: in-page anchors scroll, routes go through the router. */
-	function navigate(href: string) {
+	function navigate(target: string) {
 		mobileNavOpen = false;
 		palette.hide();
 
-		if (href.startsWith('#')) {
-			window.location.hash = href.slice(1);
+		if (target.startsWith('#')) {
+			window.location.hash = target.slice(1);
 			return;
 		}
 
-		void goto(href);
+		void goto(href(target));
 	}
 
-	const homeDescription = `Token-first Svelte 5 UI library: ${allComponents.length} components, Tailwind v4, CVA variants, light and dark themes, RTL and typed helpers for forms, state and data.`;
+	let homeDescription = $derived(t('landing.tokenFirstSvelte5', { count: allComponents.length }));
 
 	onMount(() => themeStore.init());
 </script>
 
 <Seo
-	title="Vital UI — Token-first Svelte 5 component library"
+	title={t('landing.vitalUiTokenFirst')}
 	description={homeDescription}
 	path="/"
-	jsonLd={[webSite(homeDescription), softwareLibrary(homeDescription)]}
+	jsonLd={homeJsonLd(homeDescription)}
 />
 
 {#snippet brand()}
-	<Polymorphic as="a" href="/" class="flex items-center gap-xs min-w-0">
+	<Polymorphic as="a" href={href('/')} class="flex items-center gap-xs min-w-0">
 		<IconBlock color="primary" shape="rounded"><Icon name="fa-bolt" size="sm" /></IconBlock>
 		<FlexCol gap="none" class="min-w-0">
 			<Text as="span" size="sm" weight="bold">Vital UI</Text>
@@ -198,20 +200,32 @@
 
 {#snippet links()}
 	{#each NAV_LINKS as link (link.href)}
-		<NavbarLink href={link.href}>{link.label}</NavbarLink>
+		<NavbarLink href={link.href}>{t(link.label)}</NavbarLink>
 	{/each}
 {/snippet}
 
 {#snippet actions()}
-	<IconButton aria-label="Toggle theme" variant="outline" onclick={() => themeStore.toggle()}>
+	<Button variant="outline" size="sm" href={href('/demo')} class="hidden sm:inline-flex">
+		<Icon name="fa-book-open" size="sm" />
+		{t('landing.documentation')}
+	</Button>
+	<Button size="sm" href={href('/demo/pages')} class="hidden sm:inline-flex"
+		>{t('landing.seeItInUse')}</Button
+	>
+	<GithubLink variant="outline" />
+	<LanguageSwitch path="/" />
+	<IconButton
+		aria-label={t('common.toggleTheme')}
+		variant="outline"
+		onclick={() => themeStore.toggle()}
+	>
 		<Icon name={themeStore.isDark ? 'fa-sun' : 'fa-moon'} size="sm" />
 	</IconButton>
-	<Button variant="outline" size="sm" href="/demo" class="hidden sm:inline-flex">
-		<Icon name="fa-book-open" size="sm" />
-		Documentation
-	</Button>
-	<Button size="sm" href="/demo/pages" class="hidden sm:inline-flex">See it in use</Button>
-	<IconButton aria-label="Open menu" class="md:hidden" onclick={() => (mobileNavOpen = true)}>
+	<IconButton
+		aria-label={t('landing.openMenu')}
+		class="md:hidden"
+		onclick={() => (mobileNavOpen = true)}
+	>
 		<Icon name="fa-bars" size="sm" />
 	</IconButton>
 {/snippet}
@@ -230,8 +244,8 @@
 		<CardBody padding="sm">
 			<FlexCol gap="2xs">
 				<FlexRow justify="between">
-					<Text as="span" size="sm" weight="semibold">Deploy</Text>
-					<StatusPill status="success" size="sm">Healthy</StatusPill>
+					<Text as="span" size="sm" weight="semibold">{t('landing.deploy')}</Text>
+					<StatusPill status="success" size="sm">{t('landing.healthy')}</StatusPill>
 				</FlexRow>
 				<Progress value={72} size="sm" />
 				<FlexRow gap="3xs" wrap>
@@ -239,8 +253,8 @@
 					<Tag size="sm">v2.15.0</Tag>
 				</FlexRow>
 				<FlexRow gap="3xs">
-					<Button size="sm">Ship</Button>
-					<Button size="sm" variant="outline">Logs</Button>
+					<Button size="sm">{t('landing.ship')}</Button>
+					<Button size="sm" variant="outline">{t('landing.logs')}</Button>
 				</FlexRow>
 			</FlexCol>
 		</CardBody>
@@ -251,7 +265,9 @@
 	<Card class="h-full">
 		<CardBody padding="sm">
 			<FlexCol gap="2xs">
-				<Text size="2xs" color="subtle" transform="uppercase" class="tracking-wider">{label}</Text>
+				<Text size="2xs" color="subtle" transform="uppercase" class="tracking-wider"
+					>{t(label)}</Text
+				>
 				{@render body()}
 			</FlexCol>
 		</CardBody>
@@ -287,10 +303,10 @@
 			{/each}
 		</AvatarGroup>
 		<FlexRow gap="3xs">
-			<Tooltip label="Online" placement="top">
+			<Tooltip label={t('landing.online')} placement="top">
 				<Dot color="success" pulse />
 			</Tooltip>
-			<Text as="span" size="xs" color="muted">4 online</Text>
+			<Text as="span" size="xs" color="muted">{t('landing.4Online')}</Text>
 		</FlexRow>
 	</FlexCol>
 {/snippet}
@@ -310,11 +326,11 @@
 
 {#snippet controlsTile()}
 	<FlexCol gap="md">
-		<Switch bind:checked={wallSwitch}>Notifications</Switch>
-		<Checkbox checked>Remember me</Checkbox>
+		<Switch bind:checked={wallSwitch}>{t('landing.notifications')}</Switch>
+		<Checkbox checked>{t('landing.rememberMe')}</Checkbox>
 		<FlexCol gap="3xs">
 			<FlexRow justify="between">
-				<Text as="span" size="xs" color="muted">Volume</Text>
+				<Text as="span" size="xs" color="muted">{t('landing.volume')}</Text>
 				<Text as="span" size="xs" class="font-mono">{wallSlider[0]}</Text>
 			</FlexRow>
 			<Slider bind:values={wallSlider} min={0} max={100} step={1} />
@@ -324,29 +340,29 @@
 
 {#snippet metricsTile()}
 	<FlexCol gap="2xs">
-		<Stat label="Requests" value="128k" delta={8.2} />
+		<Stat label={t('landing.requests')} value="128k" delta={8.2} />
 		<Sparkline data={TRAFFIC} color="success" area class="h-3xl" />
 	</FlexCol>
 {/snippet}
 
 {#snippet statusTile()}
 	<FlexCol gap="3xs" align="start">
-		<StatusPill status="success" size="sm">Running</StatusPill>
-		<StatusPill status="warning" size="sm" pulse>Pending</StatusPill>
-		<StatusPill status="danger" size="sm">Failed</StatusPill>
+		<StatusPill status="success" size="sm">{t('landing.running')}</StatusPill>
+		<StatusPill status="warning" size="sm" pulse>{t('landing.pending')}</StatusPill>
+		<StatusPill status="danger" size="sm">{t('landing.failed')}</StatusPill>
 	</FlexCol>
 {/snippet}
 
 {#snippet timelineTile()}
 	<Timeline>
-		<TimelineItem color="success" time="now">
-			<Text size="xs">Deployed</Text>
+		<TimelineItem color="success" time={t('landing.now')}>
+			<Text size="xs">{t('landing.deployed')}</Text>
 		</TimelineItem>
 		<TimelineItem color="primary" time="2m">
-			<Text size="xs">Built</Text>
+			<Text size="xs">{t('landing.built')}</Text>
 		</TimelineItem>
 		<TimelineItem color="neutral" time="5m" last>
-			<Text size="xs">Pushed</Text>
+			<Text size="xs">{t('landing.pushed')}</Text>
 		</TimelineItem>
 	</Timeline>
 {/snippet}
@@ -368,26 +384,30 @@
 							<Badge size="sm" color="info">v0.1 · MIT</Badge>
 						</FlexRow>
 						<Heading level={1} size="display" class="tracking-tight">
-							The component library that <Mark>stays out of your way</Mark>
+							{t('landing.aSvelte5Component2')}
+							<Mark>{t('landing.staysOutOfYour')}</Mark>
 						</Heading>
 						<Text size="lg" color="muted" class="max-w-container-xl">
-							{allComponents.length} Svelte 5 families across {categories.length} categories, styled entirely
-							from design tokens with class-variance-authority. You compose the parts — the kit never
-							composes for you.
+							{t('landing.vitalUiGivesYou', {
+								components: allComponents.length,
+								categories: categories.length
+							})}
 						</Text>
 						<FlexRow gap="2xs" wrap>
-							<Button size="lg" href="/demo">
-								Browse the components
+							<Button size="lg" href={href('/demo')}>
+								{t('landing.browseTheComponents')}
 								<Icon name="fa-arrow-right" size="sm" />
 							</Button>
-							<Button size="lg" variant="outline" href="/demo/pages">See five real pages</Button>
+							<Button size="lg" variant="outline" href={href('/demo/pages')}
+								>{t('landing.seeFiveRealPages')}</Button
+							>
 						</FlexRow>
 						<CopyCommand command="pnpm add @mirabelle-labs/vital-ui" class="max-w-container-md" />
 						<FlexRow gap="md" wrap>
 							{#each ['Runes only', 'No CSS files', 'Dark mode built in', 'SSR-safe'] as claim (claim)}
 								<FlexRow gap="3xs">
 									<Icon name="fa-circle-check" size="sm" class="text-success-500" />
-									<Text as="span" size="xs" color="muted">{claim}</Text>
+									<Text as="span" size="xs" color="muted">{t(claim)}</Text>
 								</FlexRow>
 							{/each}
 						</FlexRow>
@@ -396,18 +416,18 @@
 					<!-- This panel is the library rendering itself -->
 					<FlexCol gap="3xs" class="lg:ps-lg">
 						<FlexRow justify="end" class="pe-xl">
-							<HandNote rotate={-4}>live, not a screenshot</HandNote>
+							<HandNote rotate={-4}>{t('landing.liveNotAScreenshot')}</HandNote>
 						</FlexRow>
 						<Card shadow="floating">
 							<CardHeader>
 								<FlexRow gap="3xs">
 									<Dot color="success" size="sm" pulse />
-									<Text as="span" size="sm" weight="semibold">Live components</Text>
+									<Text as="span" size="sm" weight="semibold">{t('landing.liveComponents')}</Text>
 								</FlexRow>
 								<Polymorphic
 									as="button"
 									type="button"
-									aria-label="Open the command palette"
+									aria-label={t('landing.openTheCommandPalette')}
 									class="flex items-center gap-3xs rounded-control focus-ring"
 									onclick={() => palette.show()}
 								>
@@ -417,42 +437,47 @@
 							<CardBody>
 								<Tabs bind:value={panel}>
 									<TabList>
-										<Tab value="form">Form</Tab>
-										<Tab value="data">Data</Tab>
-										<Tab value="feedback">Feedback</Tab>
+										<Tab value="form">{t('landing.form')}</Tab>
+										<Tab value="data">{t('landing.data')}</Tab>
+										<Tab value="feedback">{t('landing.feedback')}</Tab>
 									</TabList>
 
 									<TabPanel value="form">
 										<FlexCol gap="md">
-											<Field label="Work email" help="Nothing leaves the page.">
+											<Field
+												label={t('landing.workEmail')}
+												help={t('landing.nothingLeavesThePage')}
+											>
 												{#snippet children(id)}
 													<Input {id} type="email" bind:value={email} placeholder="you@company.com">
 														{#snippet leading()}<Icon name="fa-envelope" size="sm" />{/snippet}
 													</Input>
 												{/snippet}
 											</Field>
-											<Field label="Plan">
+											<Field label={t('landing.plan')}>
 												{#snippet children(id)}
-													<Select {id} bind:value={plan} display={planLabels[plan]}>
+													<Select {id} bind:value={plan} display={t(planLabels[plan] ?? plan)}>
 														{#each Object.entries(planLabels) as [value, label] (value)}
-															<SelectOption {value}>{label}</SelectOption>
+															<SelectOption {value}>{t(label)}</SelectOption>
 														{/each}
 													</Select>
 												{/snippet}
 											</Field>
 											<FlexCol gap="3xs">
 												<FlexRow justify="between">
-													<Text size="sm" weight="medium">Seats</Text>
+													<Text size="sm" weight="medium">{t('landing.seats')}</Text>
 													<Text as="span" size="sm" class="font-mono"
-														>{seats[0]} · {money(seatCost)}/mo</Text
+														>{seats[0]} · {money(seatCost)}{t('landing.mo')}</Text
 													>
 												</FlexRow>
 												<Slider bind:values={seats} min={1} max={50} step={1} />
 											</FlexCol>
-											<Switch bind:checked={notifications}>Email me about releases</Switch>
+											<Switch bind:checked={notifications}
+												>{t('landing.emailMeAboutReleases')}</Switch
+											>
 											<Button block onclick={subscribe}>
 												<Icon name="fa-paper-plane" size="sm" />
-												Try the toast
+												{t('landing.tryTheToast')}
 											</Button>
 										</FlexCol>
 									</TabPanel>
@@ -461,16 +486,16 @@
 										<FlexCol gap="md">
 											<Grid cols={2} gap="2xs">
 												<Stat label="MRR" value={money(48250, { whole: true })} delta={12.4} />
-												<Stat label="Churn" value="1.8%" delta={-0.4} invert />
+												<Stat label={t('landing.churn')} value="1.8%" delta={-0.4} invert />
 											</Grid>
 											<Sparkline data={TRAFFIC} color="primary" area class="h-10" />
 											<Table size="sm">
 												<thead>
 													<Tr>
-														<Th>Invoice</Th>
-														<Th>Client</Th>
-														<Th align="end">Amount</Th>
-														<Th>Status</Th>
+														<Th>{t('landing.invoice')}</Th>
+														<Th>{t('landing.client')}</Th>
+														<Th align="end">{t('landing.amount')}</Th>
+														<Th>{t('landing.status')}</Th>
 													</Tr>
 												</thead>
 												<tbody>
@@ -481,7 +506,7 @@
 															<Td align="end" mono>{money(row.amount)}</Td>
 															<Td
 																><Badge size="sm" color={invoiceTone(row.status)} dot
-																	>{row.status}</Badge
+																	>{t(row.status)}</Badge
 																></Td
 															>
 														</Tr>
@@ -495,19 +520,16 @@
 										<FlexCol gap="md">
 											<Callout color="primary">
 												{#snippet icon()}<Icon name="fa-circle-info" size="sm" />{/snippet}
-												<Text size="sm"
-													>Callout, StatusPill, Progress and Toast — the same components the demo
-													pages use.</Text
-												>
+												<Text size="sm">{t('landing.calloutStatuspillProgressAnd')}</Text>
 											</Callout>
 											<FlexRow gap="3xs" wrap>
-												<StatusPill status="success">Operational</StatusPill>
-												<StatusPill status="warning" pulse>Degraded</StatusPill>
-												<StatusPill status="danger">Down</StatusPill>
+												<StatusPill status="success">{t('landing.operational')}</StatusPill>
+												<StatusPill status="warning" pulse>{t('landing.degraded')}</StatusPill>
+												<StatusPill status="danger">{t('landing.down')}</StatusPill>
 											</FlexRow>
 											<FlexCol gap="3xs">
 												<FlexRow justify="between">
-													<Text size="xs" color="muted">Rollout</Text>
+													<Text size="xs" color="muted">{t('landing.rollout')}</Text>
 													<Text as="span" size="xs" class="font-mono">68%</Text>
 												</FlexRow>
 												<Progress value={68} size="sm" />
@@ -518,18 +540,18 @@
 													variant="outline"
 													onclick={() =>
 														toast.info({
-															title: 'Your rollout has started',
+															title: t('landing.yourRolloutHasStarted'),
 															description: 'v2.15.0 · 16 pods'
-														})}>Info toast</Button
+														})}>{t('landing.infoToast')}</Button
 												>
 												<Button
 													size="sm"
 													variant="outline"
 													onclick={() =>
 														toast.danger({
-															title: 'You cannot restart this pod',
-															description: 'The autoscaler owns it.'
-														})}>Danger toast</Button
+															title: t('landing.youCannotRestartThis'),
+															description: t('common.theAutoscalerOwnsIt')
+														})}>{t('landing.dangerToast')}</Button
 												>
 											</FlexRow>
 										</FlexCol>
@@ -557,7 +579,7 @@
 								<FlexCol gap="none" align="center" class="px-md py-lg">
 									<Heading level={2} size="2xl">{item.value}</Heading>
 									<Text size="xs" color="subtle" transform="uppercase" class="tracking-wider"
-										>{item.label}</Text
+										>{t(item.label)}</Text
 									>
 								</FlexCol>
 							{/each}
@@ -573,9 +595,9 @@
 				<FlexCol gap="3xl">
 					<SectionHeader
 						align="center"
-						label="The kit"
-						title="Everything below is a component"
-						description="No mockups on this page: every tile is the real thing, in the theme you picked."
+						label={t('landing.theKit')}
+						title={t('landing.everythingBelowIsA')}
+						description={t('landing.noMockupsOnThis')}
 					/>
 					<Grid cols={2} colsMd={3} colsLg={4} gap="md">
 						{@render tile('Buttons', buttonsTile)}
@@ -595,8 +617,8 @@
 						{@render tile('Timelines', timelineTile)}
 					</Grid>
 					<FlexRow justify="center">
-						<Button variant="outline" href="/demo">
-							Open the playground
+						<Button variant="outline" href={href('/demo')}>
+							{t('landing.openThePlayground')}
 							<Icon name="fa-arrow-right" size="sm" />
 						</Button>
 					</FlexRow>
@@ -610,9 +632,9 @@
 				<FlexCol gap="3xl">
 					<SectionHeader
 						align="center"
-						label="Principles"
-						title="Opinionated where it helps, silent everywhere else"
-						description="Six decisions taken once, applied to every component in the kit."
+						label={t('landing.principles')}
+						title={t('landing.opinionatedWhereItHelps')}
+						description={t('landing.sixDecisionsTakenOnce')}
 					/>
 					<Grid cols={1} colsMd={2} colsLg={3} gap="md">
 						{#each PRINCIPLES as principle, i (principle.title)}
@@ -622,8 +644,8 @@
 										<IconBlock color={PRINCIPLE_COLORS[i]} shape="rounded">
 											<Icon name={principle.icon} size="sm" />
 										</IconBlock>
-										<Heading level={3} size="sm">{principle.title}</Heading>
-										<Text size="sm" color="muted">{principle.body}</Text>
+										<Heading level={3} size="sm">{t(principle.title)}</Heading>
+										<Text size="sm" color="muted">{t(principle.body)}</Text>
 									</FlexCol>
 								</CardBody>
 							</Card>
@@ -638,37 +660,39 @@
 			<Container size="lg">
 				<Grid cols={1} colsLg={2} gap="3xl" class="items-center">
 					<FlexCol gap="md">
-						<Eyebrow>Getting started</Eyebrow>
-						<Heading level={2} size="2xl">Two imports and you are styled</Heading>
+						<Eyebrow>{t('landing.gettingStarted')}</Eyebrow>
+						<Heading level={2} size="2xl">{t('landing.twoImportsAndYou')}</Heading>
 						<Text color="muted">
-							The tokens ship as one stylesheet; components come from the package root, helpers from
-							their own entry points. Nothing to configure, no provider to wrap the app in, no build
-							step beyond the one SvelteKit already runs.
+							{t('landing.theTokensShipAs')}
 						</Text>
 						<FlexCol gap="3xs">
 							<FlexRow gap="3xs">
 								<Icon name="fa-circle-check" size="sm" class="text-success-500" />
-								<Text size="sm">Tree-shakeable: components and helpers are separate entries.</Text>
+								<Text size="sm">{t('landing.treeShakeableComponentsAnd')}</Text>
 							</FlexRow>
 							<FlexRow gap="3xs">
 								<Icon name="fa-circle-check" size="sm" class="text-success-500" />
-								<Text size="sm">SSR-safe: no DOM access at import time.</Text>
+								<Text size="sm">{t('landing.ssrSafeNoDom')}</Text>
 							</FlexRow>
 							<FlexRow gap="3xs">
 								<Icon name="fa-circle-check" size="sm" class="text-success-500" />
-								<Text size="sm">Typed props, exported variant types, no <Code>any</Code>.</Text>
+								<Text size="sm">{t('landing.typedPropsExportedVariant')} <Code>any</Code>.</Text>
 							</FlexRow>
 						</FlexCol>
 						<FlexRow gap="2xs" wrap>
-							<Button variant="outline" href="/demo">Component reference</Button>
-							<Button variant="ghost" href="/demo/helpers">Helper reference</Button>
+							<Button variant="outline" href={href('/demo')}
+								>{t('landing.componentReference')}</Button
+							>
+							<Button variant="ghost" href={href('/demo/helpers')}
+								>{t('landing.helperReference')}</Button
+							>
 						</FlexRow>
 					</FlexCol>
 					<Tabs bind:value={setupTab}>
 						<TabList>
-							<Tab value="install">Install</Tab>
-							<Tab value="component">Component</Tab>
-							<Tab value="helpers">Helpers</Tab>
+							<Tab value="install">{t('landing.install')}</Tab>
+							<Tab value="component">{t('landing.component')}</Tab>
+							<Tab value="helpers">{t('common.helpers')}</Tab>
 						</TabList>
 						<TabPanel value="install">
 							<FlexCol gap="2xs">
@@ -692,14 +716,14 @@
 			<Container size="lg">
 				<FlexCol gap="3xl">
 					<SectionHeader
-						label="Design system"
-						title="One token set, two themes, no magic values"
-						description="Ten palettes, a semantic layer and a named size scale. Components never hard-code a colour or a pixel — restyle the kit by editing the token files, and dark mode follows for free."
+						label={t('common.designSystem')}
+						title={t('landing.oneTokenSetTwo')}
+						description={t('landing.tenPalettesASemantic')}
 					>
 						{#snippet actions()}
 							<Button variant="outline" onclick={() => themeStore.toggle()}>
 								<Icon name={themeStore.isDark ? 'fa-sun' : 'fa-moon'} size="sm" />
-								Flip the theme
+								{t('landing.flipTheTheme')}
 							</Button>
 						{/snippet}
 					</SectionHeader>
@@ -720,7 +744,7 @@
 										<Divider />
 										<FlexCol gap="3xs">
 											<Text size="2xs" color="subtle" transform="uppercase" class="tracking-wider"
-												>Elevation</Text
+												>{t('landing.elevation')}</Text
 											>
 											<Grid cols={2} colsMd={4} gap="2xs">
 												{#each ELEVATIONS as level (level.name)}
@@ -756,7 +780,7 @@
 							<Grid cols={2} gap="md">
 								<FlexCol gap="3xs">
 									<Text size="2xs" color="subtle" transform="uppercase" class="tracking-wider"
-										>Light</Text
+										>{t('landing.light')}</Text
 									>
 									<Polymorphic
 										as="div"
@@ -768,7 +792,7 @@
 								</FlexCol>
 								<FlexCol gap="3xs">
 									<Text size="2xs" color="subtle" transform="uppercase" class="tracking-wider"
-										>Dark</Text
+										>{t('landing.dark')}</Text
 									>
 									<Polymorphic
 										as="div"
@@ -791,13 +815,16 @@
 			<Container size="lg">
 				<FlexCol gap="3xl">
 					<SectionHeader
-						label="Components"
-						title="{categories.length} categories, {allComponents.length} families"
-						description="Each one has a playground with every prop wired to a control, and the import line and markup generated underneath."
+						label={t('common.components')}
+						title={t('landing.categoriesFamilies', {
+							categories: categories.length,
+							families: allComponents.length
+						})}
+						description={t('landing.eachOneHasA')}
 					>
 						{#snippet actions()}
-							<Button variant="outline" href="/demo">
-								Open the playground
+							<Button variant="outline" href={href('/demo')}>
+								{t('landing.openThePlayground')}
 								<Icon name="fa-arrow-right" size="sm" />
 							</Button>
 						{/snippet}
@@ -806,7 +833,7 @@
 						{#each categories as category (category.slug)}
 							<Polymorphic
 								as="a"
-								href="/demo/{category.slug}"
+								href={href(`/demo/${category.slug}`)}
 								class="block rounded-surface focus-ring"
 							>
 								<Card class="h-full transition-colors hover:border-line-strong">
@@ -817,10 +844,10 @@
 											</IconBlock>
 											<FlexCol gap="none" class="min-w-0 flex-1">
 												<FlexRow justify="between" gap="3xs">
-													<Heading level={3} size="sm">{category.label}</Heading>
+													<Heading level={3} size="sm">{t(category.label)}</Heading>
 													<Badge size="sm">{category.components.length}</Badge>
 												</FlexRow>
-												<Text size="xs" color="muted">{category.description}</Text>
+												<Text size="xs" color="muted">{t(category.description)}</Text>
 											</FlexCol>
 										</FlexRow>
 									</CardBody>
@@ -838,9 +865,9 @@
 				<FlexCol gap="3xl">
 					<SectionHeader
 						align="center"
-						label="Helpers"
-						title="The logic around the components, included"
-						description="Lists, forms, overlays, async calls, formatting and tones — each in its own entry point, tested, with no $effect inside."
+						label={t('common.helpers')}
+						title={t('landing.theLogicAroundThe')}
+						description={t('landing.listsFormsOverlaysAsync')}
 					/>
 					<Grid cols={1} colsLg={2} gap="3xl" class="items-start">
 						<FlexCol gap="md">
@@ -851,7 +878,7 @@
 											<FlexCol gap="3xs" class="px-md py-sm">
 												<FlexRow justify="between" gap="3xs" wrap>
 													<Code>{entry.path}</Code>
-													<Text as="span" size="xs" color="subtle">{entry.summary}</Text>
+													<Text as="span" size="xs" color="subtle">{t(entry.summary)}</Text>
 												</FlexRow>
 												<Text size="xs" color="muted" class="font-mono">{entry.exports}</Text>
 											</FlexCol>
@@ -860,8 +887,8 @@
 								</CardBody>
 							</Card>
 							<FlexRow gap="2xs" wrap>
-								<Button variant="outline" href="/demo/helpers">
-									Live helper examples
+								<Button variant="outline" href={href('/demo/helpers')}>
+									{t('landing.liveHelperExamples')}
 									<Icon name="fa-arrow-right" size="sm" />
 								</Button>
 							</FlexRow>
@@ -877,12 +904,12 @@
 			<Container size="lg">
 				<FlexCol gap="3xl">
 					<SectionHeader
-						label="Under real load"
-						title="Five complete pages, nothing but this library"
-						description="A SaaS landing, an editorial product page, a full shop with checkout, a client portal and a Kubernetes console — the proof that the kit survives dense, stateful screens."
+						label={t('landing.underRealLoad')}
+						title={t('landing.fiveCompletePagesNothing')}
+						description={t('landing.aSaasLandingAn')}
 					>
 						{#snippet actions()}
-							<Button variant="outline" href="/demo/pages">All pages</Button>
+							<Button variant="outline" href={href('/demo/pages')}>{t('landing.allPages')}</Button>
 						{/snippet}
 					</SectionHeader>
 					<Grid cols={1} colsMd={2} colsLg={3} gap="md">
@@ -895,11 +922,11 @@
 												<Icon name={entry.icon} size="sm" />
 											</IconBlock>
 											<FlexCol gap="none" class="min-w-0 flex-1">
-												<Heading level={3} size="sm">{entry.title}</Heading>
-												<Text size="xs" color="subtle">{entry.tagline}</Text>
+												<Heading level={3} size="sm">{t(entry.title)}</Heading>
+												<Text size="xs" color="subtle">{t(entry.tagline)}</Text>
 											</FlexCol>
 										</FlexRow>
-										<Text size="sm" color="muted">{entry.description}</Text>
+										<Text size="sm" color="muted">{t(entry.description)}</Text>
 										<FlexRow gap="3xs" wrap>
 											{#each entry.uses.slice(0, 4) as name (name)}
 												<Tag size="sm">{name}</Tag>
@@ -908,8 +935,8 @@
 									</FlexCol>
 								</CardBody>
 								<CardFooter justify="start">
-									<Button size="sm" variant="outline" href={entry.href}>
-										Open
+									<Button size="sm" variant="outline" href={href(entry.href)}>
+										{t('landing.open')}
 										<Icon name="fa-arrow-up-right-from-square" size="sm" />
 									</Button>
 								</CardFooter>
@@ -924,36 +951,31 @@
 		<Section padding="md">
 			<Container size="md">
 				<FlexCol gap="3xl">
-					<SectionHeader align="center" title="Before you install it" />
+					<SectionHeader align="center" title={t('landing.beforeYouInstallIt')} />
 					<Accordion>
-						<AccordionItem value="svelte" title="Does it work with Svelte 4?">
+						<AccordionItem value="svelte" title={t('landing.doesItWorkWith')}>
 							<Text size="sm" color="muted">
-								No. Every component is written with runes and snippets, so Svelte 5 is a peer
-								dependency. That is also why there are no <Code>on:click</Code> forwarders or
-								<Code>&lt;slot&gt;</Code> anywhere.
+								{t('landing.noEveryComponentIs')}
+								<Code>on:click</Code>
+								{t('landing.forwardersOr')}
+								<Code>&lt;slot&gt;</Code>
+								{t('landing.anywhere')}
 							</Text>
 						</AccordionItem>
-						<AccordionItem value="tailwind" title="Do I have to use Tailwind?">
+						<AccordionItem value="tailwind" title={t('landing.doIHaveTo')}>
 							<Text size="sm" color="muted">
-								Yes — the components are Tailwind v4 utilities and the tokens are Tailwind theme
-								variables. In exchange there is no runtime styling, no CSS-in-JS and nothing to
-								purge.
+								{t('landing.yesTheComponentsAre')}
 							</Text>
 						</AccordionItem>
-						<AccordionItem value="restyle" title="How do I make it look like my brand?">
+						<AccordionItem value="restyle" title={t('landing.howDoIMake')}>
 							<Text size="sm" color="muted">
-								Edit the token files: the palette, the semantic layer and the size scale. Components
-								reference tokens only, so a new primary ramp restyles every button, badge, chart and
-								focus ring at once.
+								{t('landing.editTheTokenFiles')}
 							</Text>
 						</AccordionItem>
-						<AccordionItem value="helpers" title="Are the helpers mandatory?">
+						<AccordionItem value="helpers" title={t('landing.areTheHelpersMandatory')}>
 							<Text size="sm" color="muted">
-								No. They live behind separate entry points (<Code
-									>@mirabelle-labs/vital-ui/state</Code
-								>,
-								<Code>@mirabelle-labs/vital-ui/format</Code>…), so importing a component never pulls
-								them in. Use the ones you like and ignore the rest.
+								{t('landing.noTheyLiveBehind')}<Code>@mirabelle-labs/vital-ui/state</Code>,
+								<Code>@mirabelle-labs/vital-ui/format</Code>{t('landing.soImportingAComponent')}
 							</Text>
 						</AccordionItem>
 					</Accordion>
@@ -966,9 +988,9 @@
 											<Badge size="sm" color={note.version === 'next' ? 'primary' : 'neutral'}
 												>{note.version}</Badge
 											>
-											<Text as="span" size="sm" weight="semibold">{note.title}</Text>
+											<Text as="span" size="sm" weight="semibold">{t(note.title)}</Text>
 										</FlexRow>
-										<Text size="xs" color="muted">{note.body}</Text>
+										<Text size="xs" color="muted">{t(note.body)}</Text>
 									</FlexCol>
 								</CardBody>
 							</Card>
@@ -991,12 +1013,10 @@
 								<Icon name="fa-bolt" size="md" />
 							</IconBlock>
 							<FlexCol gap="3xs" align="center">
-								<Heading level={2} size="xl" align="center"
-									>Start with a button, ship a console</Heading
+								<Heading level={2} size="xl" align="center">{t('landing.startWithAButton')}</Heading
 								>
 								<Text color="muted" align="center" class="max-w-container-2xl">
-									The same kit renders the page you are reading and the Kubernetes console two
-									clicks away — same tokens, same variants, same dark mode.
+									{t('landing.theSameKitRenders')}
 								</Text>
 							</FlexCol>
 							<CopyCommand
@@ -1004,8 +1024,10 @@
 								class="w-full max-w-container-sm"
 							/>
 							<FlexRow gap="2xs" wrap justify="center">
-								<Button size="lg" href="/demo">Browse the components</Button>
-								<Button size="lg" variant="outline" href="/demo/pages/k8s">Open the console</Button>
+								<Button size="lg" href={href('/demo')}>{t('landing.browseTheComponents')}</Button>
+								<Button size="lg" variant="outline" href={href('/demo/pages/k8s')}
+									>{t('landing.seeKubernetesConsole')}</Button
+								>
 							</FlexRow>
 						</FlexCol>
 					</CardBody>
@@ -1021,39 +1043,38 @@
 				<Text as="span" size="sm" weight="bold">Vital UI</Text>
 			</FlexRow>
 			<Text size="sm" color="muted">
-				A Svelte 5 component library built on design tokens, with the data helpers that usually get
-				rewritten in every project.
+				{t('landing.aSvelte5Component')}
 			</Text>
 			<FlexRow gap="3xs">
 				<Badge size="sm" dot color="success">MIT</Badge>
 				<Badge size="sm" dot>v0.1.0</Badge>
 			</FlexRow>
 		{/snippet}
-		<FooterColumn title="Library">
-			<a href="/demo">Components</a>
-			<a href="/demo/helpers">Helpers</a>
-			<a href="/demo/pages">Real pages</a>
-			<a href="#tokens">Tokens</a>
+		<FooterColumn title={t('landing.library')}>
+			<a href={href('/demo')}>{t('common.components')}</a>
+			<a href={href('/demo/helpers')}>{t('common.helpers')}</a>
+			<a href={href('/demo/pages')}>{t('landing.realPages')}</a>
+			<a href="#tokens">{t('common.tokens')}</a>
 		</FooterColumn>
-		<FooterColumn title="Categories">
+		<FooterColumn title={t('common.categories')}>
 			{#each categories.slice(0, 4) as category (category.slug)}
-				<a href="/demo/{category.slug}">{category.label}</a>
+				<a href={href(`/demo/${category.slug}`)}>{t(category.label)}</a>
 			{/each}
 		</FooterColumn>
-		<FooterColumn title="Pages">
+		<FooterColumn title={t('common.pages')}>
 			{#each PAGES.slice(0, 4) as entry (entry.slug)}
-				<a href={entry.href}>{entry.title}</a>
+				<a href={href(entry.href)}>{t(entry.title)}</a>
 			{/each}
 		</FooterColumn>
-		<FooterColumn title="Project">
-			<a href="/demo">Documentation</a>
-			<a href="https://github.com/mirabelle-labs/vital-ui">Repository</a>
+		<FooterColumn title={t('landing.project')}>
+			<a href={href('/demo')}>{t('landing.documentation')}</a>
+			<a href="https://github.com/mirabelle-labs/vital-ui">{t('landing.repository')}</a>
 		</FooterColumn>
 		{#snippet bottom()}
-			<Text size="xs" color="subtle">© 2026 Vital UI — MIT licensed. Built with itself.</Text>
+			<Text size="xs" color="subtle">{t('landing.2026VitalUiMit')}</Text>
 			<FlexRow gap="2xs">
-				<Link href="/demo" variant="muted">Demo site</Link>
-				<Link href="/demo/helpers" variant="muted">Helpers</Link>
+				<Link href={href('/demo')} variant="muted">{t('landing.demoSite')}</Link>
+				<Link href={href('/demo/helpers')} variant="muted">{t('common.helpers')}</Link>
 			</FlexRow>
 		{/snippet}
 	</Footer>
@@ -1062,30 +1083,30 @@
 <Drawer bind:open={mobileNavOpen} side="start" title="Vital UI">
 	<FlexCol gap="3xs">
 		{#each NAV_LINKS as link (link.href)}
-			<Button variant="ghost" block onclick={() => navigate(link.href)}>{link.label}</Button>
+			<Button variant="ghost" block onclick={() => navigate(link.href)}>{t(link.label)}</Button>
 		{/each}
 		<Divider />
-		<Button variant="outline" block href="/demo">Components</Button>
-		<Button variant="outline" block href="/demo/helpers">Helpers</Button>
-		<Button block href="/demo/pages">Real pages</Button>
+		<Button variant="outline" block href={href('/demo')}>{t('common.components')}</Button>
+		<Button variant="outline" block href={href('/demo/helpers')}>{t('common.helpers')}</Button>
+		<Button block href={href('/demo/pages')}>{t('landing.realPages')}</Button>
 	</FlexCol>
 </Drawer>
 
 <!-- The ⌘K chips in the hero panel are a promise, so the palette behind them is real. -->
-<CommandPalette bind:open={palette.open} placeholder="Jump to a section, a category or a page…">
-	<CommandGroup heading="Sections">
+<CommandPalette bind:open={palette.open} placeholder={t('landing.jumpToASection')}>
+	<CommandGroup heading={t('landing.sections')}>
 		{#each NAV_LINKS as link (link.href)}
-			<CommandItem label={link.label} onselect={() => navigate(link.href)} />
+			<CommandItem label={t(link.label)} onselect={() => navigate(link.href)} />
 		{/each}
 	</CommandGroup>
-	<CommandGroup heading="Documentation">
-		<CommandItem label="Component reference" onselect={() => navigate('/demo')} />
-		<CommandItem label="Helper reference" onselect={() => navigate('/demo/helpers')} />
-		<CommandItem label="Real pages" onselect={() => navigate('/demo/pages')} />
+	<CommandGroup heading={t('landing.documentation')}>
+		<CommandItem label={t('landing.componentReference')} onselect={() => navigate('/demo')} />
+		<CommandItem label={t('landing.helperReference')} onselect={() => navigate('/demo/helpers')} />
+		<CommandItem label={t('landing.realPages')} onselect={() => navigate('/demo/pages')} />
 	</CommandGroup>
-	<CommandGroup heading="Categories">
+	<CommandGroup heading={t('common.categories')}>
 		{#each categories as category (category.slug)}
-			<CommandItem label={category.label} onselect={() => navigate(`/demo/${category.slug}`)}>
+			<CommandItem label={t(category.label)} onselect={() => navigate(`/demo/${category.slug}`)}>
 				{#snippet icon()}<Icon name={category.icon} size="sm" />{/snippet}
 			</CommandItem>
 		{/each}

@@ -24,18 +24,11 @@
 		Text
 	} from '$lib';
 	import { createOverlay } from '$lib/state';
-	import {
-		CanvasSwitch,
-		canvasBackground,
-		categories,
-		componentHref,
-		filterCategories,
-		findCategory,
-		findComponent,
-		themeStore,
-		toasterPositionStore
-	} from '$demo';
+	import { CanvasSwitch, GithubLink, LanguageSwitch, canvasBackground, categories } from '$demo';
+	import { componentHref, filterCategories, findCategory, findComponent, themeStore } from '$demo';
+	import { toasterPositionStore } from '$demo';
 	import { PAGES } from './pages/pages';
+	import { href, stripLocale, t } from '$demo/i18n';
 
 	interface Props {
 		children?: Snippet;
@@ -48,26 +41,27 @@
 	const mobileNav = createOverlay();
 	const palette = createOverlay();
 
-	const currentCategory = $derived(
+	let currentCategory = $derived(
 		page.params.category ? findCategory(page.params.category) : undefined
 	);
-	const currentComponent = $derived(
+	let currentComponent = $derived(
 		page.params.category && page.params.component
 			? findComponent(page.params.category, page.params.component)
 			: undefined
 	);
 
-	const isActive = (href: string) => page.url.pathname === href;
-	const onPages = $derived(page.url.pathname.startsWith('/demo/pages'));
-	const onHelpers = $derived(page.url.pathname.startsWith('/demo/helpers'));
-	const onTokens = $derived(page.url.pathname.startsWith('/demo/tokens'));
-	const searching = $derived(navQuery.trim() !== '');
-	const visibleCategories = $derived(filterCategories(categories, navQuery));
+	let bare = $derived(stripLocale(page.url.pathname));
+	const isActive = (path: string) => bare === path;
+	let onPages = $derived(bare.startsWith('/demo/pages'));
+	let onHelpers = $derived(bare.startsWith('/demo/helpers'));
+	let onTokens = $derived(bare.startsWith('/demo/tokens'));
+	let searching = $derived(navQuery.trim() !== '');
+	let visibleCategories = $derived(filterCategories(categories, navQuery));
 
-	function navigate(href: string) {
+	function navigate(path: string) {
 		mobileNav.hide();
 		palette.hide();
-		void goto(href);
+		void goto(href(path));
 	}
 
 	onMount(() => {
@@ -77,7 +71,7 @@
 </script>
 
 {#snippet brand()}
-	<a href="/demo" class="flex items-center gap-2.5 min-w-0">
+	<a href={href('/demo')} class="flex items-center gap-2.5 min-w-0">
 		<span
 			class="size-3xl rounded-control bg-primary-600 grid place-items-center text-white font-bold shrink-0"
 			>V</span
@@ -90,48 +84,54 @@
 {/snippet}
 
 {#snippet navigation()}
-	<SearchInput bind:value={navQuery} placeholder="Find a component…" size="sm" />
+	<SearchInput bind:value={navQuery} placeholder={t('shell.findAComponent')} size="sm" />
 	{#each visibleCategories as category (category.slug)}
-		<SidebarSection label={category.label}>
+		<SidebarSection label={t(category.label)}>
 			{#each category.components as component (component.slug)}
-				{@const href = componentHref(category.slug, component.slug)}
+				{@const path = componentHref(category.slug, component.slug)}
 				<SidebarItem
 					label={component.name}
-					active={isActive(href)}
-					onclick={() => navigate(href)}
+					href={href(path)}
+					active={isActive(path)}
+					onclick={() => mobileNav.hide()}
 				/>
 			{/each}
 		</SidebarSection>
 	{/each}
 	{#if searching && visibleCategories.length === 0}
-		<Text size="sm" color="subtle" class="px-2xs">No component matches “{navQuery.trim()}”.</Text>
+		<Text size="sm" color="subtle" class="px-2xs"
+			>{t('shell.noComponentMatches', { query: navQuery.trim() })}</Text
+		>
 	{/if}
 	{#if !searching}
-		<SidebarSection label="Design system">
+		<SidebarSection label={t('common.designSystem')}>
 			<SidebarItem
-				label="Tokens"
+				label={t('common.tokens')}
+				href={href('/demo/tokens')}
 				active={isActive('/demo/tokens')}
-				onclick={() => navigate('/demo/tokens')}
+				onclick={() => mobileNav.hide()}
 			>
 				{#snippet icon()}<Icon name="fa-swatchbook" size="sm" />{/snippet}
 			</SidebarItem>
 		</SidebarSection>
-		<SidebarSection label="Pages">
+		<SidebarSection label={t('common.pages')}>
 			{#each PAGES as entry (entry.slug)}
 				<SidebarItem
-					label={entry.title}
+					label={t(entry.title)}
+					href={href(entry.href)}
 					active={isActive(entry.href)}
-					onclick={() => navigate(entry.href)}
+					onclick={() => mobileNav.hide()}
 				>
 					{#snippet icon()}<Icon name={entry.icon} size="sm" />{/snippet}
 				</SidebarItem>
 			{/each}
 		</SidebarSection>
-		<SidebarSection label="Helpers">
+		<SidebarSection label={t('common.helpers')}>
 			<SidebarItem
-				label="Data & logic"
+				label={t('shell.dataLogic')}
+				href={href('/demo/helpers')}
 				active={isActive('/demo/helpers')}
-				onclick={() => navigate('/demo/helpers')}
+				onclick={() => mobileNav.hide()}
 			>
 				{#snippet icon()}<Icon name="fa-wand-magic-sparkles" size="sm" />{/snippet}
 			</SidebarItem>
@@ -141,7 +141,9 @@
 
 {#snippet sidebarFooter()}
 	<div class="flex items-center justify-between px-2xs">
-		<Text as="span" size="xs" color="subtle">{categories.length} categories</Text>
+		<Text as="span" size="xs" color="subtle"
+			>{t('shell.categories', { count: categories.length })}</Text
+		>
 		<Badge size="sm" color="primary">v2</Badge>
 	</div>
 {/snippet}
@@ -156,7 +158,7 @@
 		href="#demo-content"
 		class="sr-only focus:not-sr-only focus:fixed focus:top-sm focus:start-sm focus:z-toast focus:rounded-control focus:bg-surface focus:px-md focus:py-xs focus:text-sm focus:font-medium focus:text-fg focus:shadow-overlay focus-ring"
 	>
-		Skip to content
+		{t('shell.skipToContent')}
 	</Polymorphic>
 
 	<div class="hidden lg:block sticky top-0 h-screen shrink-0">
@@ -169,7 +171,7 @@
 		<header class="sticky top-0 z-nav border-b border-line bg-surface/85 backdrop-blur-md">
 			<div class="h-16 px-md lg:px-xl flex items-center gap-xs">
 				<IconButton
-					aria-label="Open navigation"
+					aria-label={t('shell.openNavigation')}
 					variant="ghost"
 					class="lg:hidden"
 					onclick={() => mobileNav.show()}
@@ -178,21 +180,22 @@
 				</IconButton>
 				<Breadcrumb class="min-w-0">
 					<BreadcrumbItem
-						href="/demo"
-						current={!currentCategory && !onPages && !onHelpers && !onTokens}>Demo</BreadcrumbItem
+						href={href('/demo')}
+						current={!currentCategory && !onPages && !onHelpers && !onTokens}
+						>{t('shell.demo')}</BreadcrumbItem
 					>
 					{#if onPages}
-						<BreadcrumbItem current>Pages</BreadcrumbItem>
+						<BreadcrumbItem current>{t('common.pages')}</BreadcrumbItem>
 					{/if}
 					{#if onHelpers}
-						<BreadcrumbItem current>Helpers</BreadcrumbItem>
+						<BreadcrumbItem current>{t('common.helpers')}</BreadcrumbItem>
 					{/if}
 					{#if onTokens}
-						<BreadcrumbItem current>Tokens</BreadcrumbItem>
+						<BreadcrumbItem current>{t('common.tokens')}</BreadcrumbItem>
 					{/if}
 					{#if currentCategory}
-						<BreadcrumbItem href="/demo/{currentCategory.slug}" current={!currentComponent}
-							>{currentCategory.label}</BreadcrumbItem
+						<BreadcrumbItem href={href(`/demo/${currentCategory.slug}`)} current={!currentComponent}
+							>{t(currentCategory.label)}</BreadcrumbItem
 						>
 					{/if}
 					{#if currentComponent}
@@ -210,14 +213,25 @@
 					onclick={() => palette.show()}
 				>
 					<Icon name="fa-magnifying-glass" size="sm" />
-					<span>Search components</span>
+					<span>{t('shell.searchComponents')}</span>
 					<Kbd>⌘K</Kbd>
 				</Button>
-				<Button href="/demo/tokens" variant="outline" size="sm" class="hidden sm:inline-flex">
+				<Button
+					href={href('/demo/tokens')}
+					variant="outline"
+					size="sm"
+					class="hidden sm:inline-flex"
+				>
 					<Icon name="fa-swatchbook" size="sm" />
-					Tokens
+					{t('common.tokens')}
 				</Button>
-				<IconButton aria-label="Toggle theme" variant="outline" onclick={() => themeStore.toggle()}>
+				<GithubLink />
+				<LanguageSwitch path={bare} />
+				<IconButton
+					aria-label={t('common.toggleTheme')}
+					variant="outline"
+					onclick={() => themeStore.toggle()}
+				>
 					<Icon name={themeStore.isDark ? 'fa-sun' : 'fa-moon'} size="sm" />
 				</IconButton>
 			</div>
@@ -237,9 +251,9 @@
 	</div>
 </Drawer>
 
-<CommandPalette bind:open={palette.open} placeholder="Jump to a component…">
+<CommandPalette bind:open={palette.open} placeholder={t('shell.jumpToAComponent')}>
 	{#each categories as category (category.slug)}
-		<CommandGroup heading={category.label}>
+		<CommandGroup heading={t(category.label)}>
 			{#each category.components as component (component.slug)}
 				<CommandItem
 					label={component.name}
@@ -250,21 +264,29 @@
 			{/each}
 		</CommandGroup>
 	{/each}
-	<CommandGroup heading="Pages">
+	<CommandGroup heading={t('common.pages')}>
 		{#each PAGES as entry (entry.slug)}
-			<CommandItem label={entry.title} hint="page" onselect={() => navigate(entry.href)}>
+			<CommandItem
+				label={t(entry.title)}
+				hint={t('shell.page')}
+				onselect={() => navigate(entry.href)}
+			>
 				{#snippet icon()}<Icon name={entry.icon} size="sm" />{/snippet}
 			</CommandItem>
 		{/each}
 	</CommandGroup>
-	<CommandGroup heading="Design system">
-		<CommandItem label="Tokens" hint="/demo/tokens" onselect={() => navigate('/demo/tokens')}>
+	<CommandGroup heading={t('common.designSystem')}>
+		<CommandItem
+			label={t('common.tokens')}
+			hint="/demo/tokens"
+			onselect={() => navigate('/demo/tokens')}
+		>
 			{#snippet icon()}<Icon name="fa-swatchbook" size="sm" />{/snippet}
 		</CommandItem>
 	</CommandGroup>
-	<CommandGroup heading="Helpers">
+	<CommandGroup heading={t('common.helpers')}>
 		<CommandItem
-			label="Data & logic helpers"
+			label={t('shell.dataLogicHelpers')}
 			hint="/demo/helpers"
 			onselect={() => navigate('/demo/helpers')}
 		>

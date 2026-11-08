@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { href, t } from '$demo/i18n';
 	import {
 		Section,
 		Container,
@@ -19,9 +20,9 @@
 	 * app shell, so there is no Navbar, no Sidebar and no breadcrumb here — every
 	 * way out of the page has to be on the page itself.
 	 */
-	const notFound = $derived(page.status === 404);
-	const title = $derived(notFound ? 'This page does not exist' : 'Something went wrong');
-	const detail = $derived(page.error?.message ?? 'The page could not be rendered.');
+	let notFound = $derived(page.status === 404);
+	let title = $derived(notFound ? t('shell.thisPageDoesNot') : t('shell.somethingWentWrong'));
+	let detail = $derived(page.error?.message ?? t('shell.thePageCouldNot'));
 </script>
 
 <Section bg="muted" class="grid min-h-screen place-items-center">
@@ -41,8 +42,8 @@
 
 			{#snippet action()}
 				<FlexRow gap="sm" justify="center" wrap>
-					<Button href="/demo" variant="primary">Back to the demo</Button>
-					<Button href="/" variant="outline">Library home</Button>
+					<Button href={href('/demo')} variant="primary">{t('shell.backToTheDemo')}</Button>
+					<Button href={href('/')} variant="outline">{t('shell.libraryHome')}</Button>
 				</FlexRow>
 			{/snippet}
 		</Result>

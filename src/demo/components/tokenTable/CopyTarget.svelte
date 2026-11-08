@@ -2,6 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 	import { cn } from '$lib/utils/cn';
+	import { t } from '../../i18n';
 	import type { CopyFeedback } from '../../utils';
 	import { copyTargetVariants } from './variants';
 
@@ -18,7 +19,7 @@
 
 <button
 	type="button"
-	aria-label="Copy {text}"
+	aria-label={t('components.copy2', { text })}
 	class={cn(copyTargetVariants(), className)}
 	onclick={() => copier.copy(text)}
 	{...rest}

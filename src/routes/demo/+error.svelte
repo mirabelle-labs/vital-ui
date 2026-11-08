@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { href, t } from '$demo/i18n';
 	import {
 		Card,
 		Result,
@@ -20,9 +21,9 @@
 	 * layout, so the Navbar, the theme toggle and the ⌘K palette are still there
 	 * — only the Sidebar and the breadcrumb are missing.
 	 */
-	const notFound = $derived(page.status === 404);
-	const title = $derived(notFound ? 'Nothing here' : 'This page failed to render');
-	const detail = $derived(page.error?.message ?? 'The page could not be rendered.');
+	let notFound = $derived(page.status === 404);
+	let title = $derived(notFound ? t('shell.nothingHere') : t('shell.thisPageFailedTo'));
+	let detail = $derived(page.error?.message ?? t('shell.thePageCouldNot'));
 </script>
 
 <Card>
@@ -42,8 +43,9 @@
 
 		{#snippet action()}
 			<FlexRow gap="sm" justify="center" wrap>
-				<Button href="/demo" variant="primary">Back to the demo</Button>
-				<Button href="/demo/helpers" variant="outline">Browse the helpers</Button>
+				<Button href={href('/demo')} variant="primary">{t('shell.backToTheDemo')}</Button>
+				<Button href={href('/demo/helpers')} variant="outline">{t('shell.browseTheHelpers')}</Button
+				>
 			</FlexRow>
 		{/snippet}
 	</Result>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '../../i18n';
 	import { Button, Field, Heading, Input, Select, SelectOption, Slider, Switch, Text } from '$lib';
 	import {
 		controlLabel,
@@ -39,12 +40,12 @@
 	<div
 		class="flex h-control-lg items-center justify-between border-b border-line bg-surface-2 px-md"
 	>
-		<Heading level={2} size="xs">Props</Heading>
-		<Button variant="ghost" size="xs" onclick={onreset}>Reset</Button>
+		<Heading level={2} size="xs">{t('components.props')}</Heading>
+		<Button variant="ghost" size="xs" onclick={onreset}>{t('components.reset')}</Button>
 	</div>
 	{#if !controls.length}
 		<div class="p-md">
-			<Text size="sm" color="subtle">This component has no playground props.</Text>
+			<Text size="sm" color="subtle">{t('components.thisComponentHasNo')}</Text>
 		</div>
 	{:else}
 		<div class="flex flex-col gap-md p-md">
