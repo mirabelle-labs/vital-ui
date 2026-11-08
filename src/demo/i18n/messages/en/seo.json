@@ -1,0 +1,9 @@
+{
+	"seo.aSvelte5With": "A Svelte 5 {name} with a live preview and copy-paste code.",
+	"seo.aSvelte5With2": "A Svelte 5 {name} with {count, plural, one {# typed prop} other {# typed props}}, a live preview and copy-paste code.",
+	"seo.svelte5ComponentVital": "Svelte 5 {name} Component — Vital UI",
+	"seo.svelte5Components": "Svelte 5 {label} Components",
+	"seo.svelte5Components2": "Svelte 5 {label} components",
+	"seo.svelte5ComponentsOther": "Svelte 5 {label} components: {count, plural, one {# component} other {# components}}, including {names}. {lead} Live previews, typed props and code.",
+	"seo.thisCategoryHoldsOther": "{lead} This category holds {count, plural, one {# component} other {# components}}, among them {names}. Open one to try it live, read its props and copy the code."
+}

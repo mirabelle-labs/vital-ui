@@ -1,0 +1,8 @@
+{
+	"pages.completePagesAssembledOnly": "Des pages complètes assemblées uniquement à partir des composants de la bibliothèque — sans CSS personnalisé, sans balisage sur mesure au-delà de ce que documentent les composants. Ouvrez-en une pour voir le système en conditions réelles : mises en page pleine largeur, structures d’application denses, formulaires avec état, mode sombre.",
+	"pages.fourFullSvelte5": "Quatre interfaces Svelte 5 complètes construites uniquement avec les composants Vital UI : une page d’accueil SaaS, une boutique e-commerce, un portail client et une console Kubernetes.",
+	"pages.openPage": "Ouvrir la page",
+	"pages.pagesOpenFullScreen": "Les pages s’ouvrent en plein écran, en dehors de l’interface de démonstration. Une petite pastille en bas de chaque page vous ramène ici et permet de changer de thème.",
+	"pages.svelte5ExamplePages": "Pages d’exemple et modèles d’interface Svelte 5 — Vital UI",
+	"pages.svelte5ExamplePages2": "Pages d’exemple Svelte 5"
+}

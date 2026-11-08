@@ -1,0 +1,20 @@
+{
+	"docs.aboutTheComponent": "À propos du composant {name}",
+	"docs.browseSvelte5Components": "Parcourez {count} composants Svelte 5 en {categories} catégories, des champs de formulaire et tableaux de données aux dialogues et graphiques, chacun avec un aperçu en direct et des props typées.",
+	"docs.category": "Catégorie",
+	"docs.demoFailedToLoad": "Échec du chargement de la démo",
+	"docs.description": "Description",
+	"docs.example": "Exemple {name}",
+	"docs.helper": "Helper {name}",
+	"docs.import": "Importer {name}",
+	"docs.moreComponentsInAnd": "Autres composants de la catégorie {label}, et exemples où {name} est utilisé.",
+	"docs.prop": "Prop",
+	"docs.props": "Props de {name}",
+	"docs.relatedTo": "Liens avec {name}",
+	"docs.required": "obligatoire",
+	"docs.svelte5ComponentLibrary": "Bibliothèque de composants Svelte 5",
+	"docs.svelte5ComponentsUi": "Composants Svelte 5 : {count} composants d’interface — Vital UI",
+	"docs.svelte5RunesTailwind": "Runes Svelte 5, tokens Tailwind v4 et class-variance-authority. Choisissez un composant, puis modifiez chaque prop en direct depuis le panneau voisin.",
+	"docs.type": "Type",
+	"docs.usage": "Utilisation"
+}

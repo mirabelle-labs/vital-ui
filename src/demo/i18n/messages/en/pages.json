@@ -1,0 +1,8 @@
+{
+	"pages.completePagesAssembledOnly": "Complete pages assembled only from library components — no custom CSS, no bespoke markup beyond what the components document. Open one to see the system under real load: full-bleed layouts, dense app shells, forms with state, dark mode.",
+	"pages.fourFullSvelte5": "Four full Svelte 5 interfaces built only from Vital UI components: a SaaS landing page, an e-commerce shop, a client portal and a Kubernetes console.",
+	"pages.openPage": "Open page",
+	"pages.pagesOpenFullScreen": "Pages open full-screen, outside the demo shell. A small pill at the bottom of every page brings you back here and toggles the theme.",
+	"pages.svelte5ExamplePages": "Svelte 5 Example Pages and UI Templates — Vital UI",
+	"pages.svelte5ExamplePages2": "Svelte 5 example pages"
+}

@@ -1,0 +1,21 @@
+{
+	"shell.backToTheDemo": "Back to the demo",
+	"shell.browseTheHelpers": "Browse the helpers",
+	"shell.categories": "{count} categories",
+	"shell.dataLogic": "Data & logic",
+	"shell.dataLogicHelpers": "Data & logic helpers",
+	"shell.demo": "Demo",
+	"shell.findAComponent": "Find a component…",
+	"shell.jumpToAComponent": "Jump to a component…",
+	"shell.libraryHome": "Library home",
+	"shell.noComponentMatches": "No component matches “{query}”.",
+	"shell.nothingHere": "Nothing here",
+	"shell.openNavigation": "Open navigation",
+	"shell.page": "page",
+	"shell.searchComponents": "Search components",
+	"shell.skipToContent": "Skip to content",
+	"shell.somethingWentWrong": "Something went wrong",
+	"shell.thePageCouldNot": "The page could not be rendered.",
+	"shell.thisPageDoesNot": "This page does not exist",
+	"shell.thisPageFailedTo": "This page failed to render"
+}

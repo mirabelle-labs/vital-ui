@@ -1,0 +1,21 @@
+{
+	"shell.backToTheDemo": "Retour à la démo",
+	"shell.browseTheHelpers": "Parcourir les helpers",
+	"shell.categories": "{count} catégories",
+	"shell.dataLogic": "Données et logique",
+	"shell.dataLogicHelpers": "Helpers de données et de logique",
+	"shell.demo": "Démo",
+	"shell.findAComponent": "Rechercher un composant…",
+	"shell.jumpToAComponent": "Aller à un composant…",
+	"shell.libraryHome": "Accueil de la bibliothèque",
+	"shell.noComponentMatches": "Aucun composant ne correspond à « {query} ».",
+	"shell.nothingHere": "Rien ici",
+	"shell.openNavigation": "Ouvrir la navigation",
+	"shell.page": "page",
+	"shell.searchComponents": "Rechercher un composant",
+	"shell.skipToContent": "Aller au contenu",
+	"shell.somethingWentWrong": "Une erreur est survenue",
+	"shell.thePageCouldNot": "La page n’a pas pu être affichée.",
+	"shell.thisPageDoesNot": "Cette page n’existe pas",
+	"shell.thisPageFailedTo": "Cette page n’a pas pu s’afficher"
+}

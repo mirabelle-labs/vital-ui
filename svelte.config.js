@@ -8,6 +8,8 @@ const config = {
 		adapter: adapter({ fallback: '404.html' }),
 		// The example pages switch views client-side, so their in-page anchors have no target at build time.
 		prerender: {
+			// The French site is reached through the language menu; naming it keeps the crawl from depending on one link.
+			entries: ['*', '/fr'],
 			handleMissingId: ({ path, message }) => {
 				if (!path.startsWith('/demo/pages/')) {
 					throw new Error(message);

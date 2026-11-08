@@ -1,0 +1,14 @@
+{
+	"components.clickToCopy": "click to copy",
+	"components.copied": "Copied",
+	"components.copied2": "copied",
+	"components.copy": "Copy",
+	"components.copy2": "Copy {text}",
+	"components.copyCode": "Copy code",
+	"components.preview": "Preview",
+	"components.previewBackground": "Preview background",
+	"components.props": "Props",
+	"components.reset": "Reset",
+	"components.resize": "Resize",
+	"components.thisComponentHasNo": "This component has no playground props."
+}

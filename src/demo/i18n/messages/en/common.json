@@ -1,0 +1,13 @@
+{
+	"common.categories": "Categories",
+	"common.components": "Components",
+	"common.designSystem": "Design system",
+	"common.designTokens": "Design tokens",
+	"common.helpers": "Helpers",
+	"common.pages": "Pages",
+	"common.svelte5Component": "Svelte 5 {name} component",
+	"common.theAutoscalerOwnsIt": "The autoscaler owns it.",
+	"common.toggleTheme": "Toggle theme",
+	"common.tokens": "Tokens",
+	"common.viewOnGithub": "View Vital UI on GitHub"
+}

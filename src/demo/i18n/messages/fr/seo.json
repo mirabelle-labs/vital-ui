@@ -1,0 +1,9 @@
+{
+	"seo.aSvelte5With": "Un composant Svelte 5 {name} avec un aperçu en direct et du code à copier-coller.",
+	"seo.aSvelte5With2": "Un composant Svelte 5 {name} avec {count, plural, one {# prop typée} other {# props typées}}, un aperçu en direct et du code à copier-coller.",
+	"seo.svelte5ComponentVital": "Composant {name} Svelte 5 — Vital UI",
+	"seo.svelte5Components": "Composants Svelte 5 : {label}",
+	"seo.svelte5Components2": "Composants Svelte 5 : {label}",
+	"seo.svelte5ComponentsOther": "Composants Svelte 5 — {label} : {count, plural, one {# composant} other {# composants}}, dont {names}. {lead} Aperçus en direct, props typées et code.",
+	"seo.thisCategoryHoldsOther": "{lead} Cette catégorie regroupe {count, plural, one {# composant} other {# composants}}, dont {names}. Ouvrez-en un pour l’essayer en direct, lire ses props et copier le code."
+}

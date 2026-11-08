@@ -1,0 +1,20 @@
+{
+	"docs.aboutTheComponent": "About the {name} component",
+	"docs.browseSvelte5Components": "Browse {count} Svelte 5 components in {categories} categories, from form inputs and data tables to dialogs and charts, each with a live preview and typed props.",
+	"docs.category": "Category",
+	"docs.demoFailedToLoad": "Demo failed to load",
+	"docs.description": "Description",
+	"docs.example": "{name} example",
+	"docs.helper": "{name} helper",
+	"docs.import": "Import {name}",
+	"docs.moreComponentsInAnd": "More components in {label}, and where {name} is put to work.",
+	"docs.prop": "Prop",
+	"docs.props": "{name} props",
+	"docs.relatedTo": "Related to {name}",
+	"docs.required": "required",
+	"docs.svelte5ComponentLibrary": "Svelte 5 component library",
+	"docs.svelte5ComponentsUi": "Svelte 5 Components: {count} UI Components for Svelte — Vital UI",
+	"docs.svelte5RunesTailwind": "Svelte 5 runes, Tailwind v4 tokens and class-variance-authority. Pick a component, then tweak every prop live from the panel next to it.",
+	"docs.type": "Type",
+	"docs.usage": "Usage"
+}

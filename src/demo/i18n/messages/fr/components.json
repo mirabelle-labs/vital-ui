@@ -1,0 +1,14 @@
+{
+	"components.clickToCopy": "cliquer pour copier",
+	"components.copied": "Copié",
+	"components.copied2": "copié",
+	"components.copy": "Copier",
+	"components.copy2": "Copier {text}",
+	"components.copyCode": "Copier le code",
+	"components.preview": "Aperçu",
+	"components.previewBackground": "Fond de l'aperçu",
+	"components.props": "Props",
+	"components.reset": "Réinitialiser",
+	"components.resize": "Redimensionner",
+	"components.thisComponentHasNo": "Ce composant n'a aucune prop dans le playground."
+}
