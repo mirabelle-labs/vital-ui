@@ -21,7 +21,7 @@
 	<div
 		class={cn(
 			canvasSurfaceVariants({ surface: canvasBackground.surface }),
-			previewCanvasVariants({ grid: canvasBackground.grid, resizable }),
+			previewCanvasVariants({ resizable }),
 			className
 		)}
 		{@attach readout.attach}

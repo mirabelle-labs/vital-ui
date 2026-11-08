@@ -15,7 +15,7 @@ export const canvasSurfaceVariants = cva('', {
 			inverse: 'bg-inverse'
 		} satisfies Record<CanvasSurface, string>
 	},
-	defaultVariants: { surface: 'canvas' }
+	defaultVariants: { surface: 'surface' }
 });
 
 /**
@@ -27,16 +27,12 @@ export const previewCanvasVariants = cva(
 	'overflow-hidden rounded-surface border border-line-strong transition-colors',
 	{
 		variants: {
-			grid: {
-				true: 'bg-[radial-gradient(var(--color-line)_1px,transparent_1px)] [background-size:16px_16px] [background-position:center]',
-				false: ''
-			},
 			resizable: {
 				true: 'resize overflow-auto min-w-[240px] min-h-[120px] max-w-full',
 				false: ''
 			}
 		},
-		defaultVariants: { grid: false, resizable: false }
+		defaultVariants: { resizable: false }
 	}
 );
 

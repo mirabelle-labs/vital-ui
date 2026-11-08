@@ -9,7 +9,7 @@ export const canvasSurfaces = [
 
 export type CanvasSurface = (typeof canvasSurfaces)[number]['key'];
 
-export const DEFAULT_SURFACE: CanvasSurface = 'canvas';
+export const DEFAULT_SURFACE: CanvasSurface = 'surface';
 
 export function isCanvasSurface(value: unknown): value is CanvasSurface {
 	return canvasSurfaces.some(({ key }) => key === value);

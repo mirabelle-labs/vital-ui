@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { ActiveButton, Button, Icon, Popover } from '$lib';
+	import { t } from '../../i18n';
+	import { Button, Icon, Popover } from '$lib';
 	import { cn } from '$lib/utils/cn';
 	import { canvasBackground, canvasSurfaces, surfaceLabel, type CanvasSurface } from '../../canvas';
 	import { canvasSurfaceVariants } from '../previewCanvas';
@@ -21,19 +22,9 @@
 
 <div
 	role="group"
-	aria-label="Preview background"
+	aria-label={t('components.previewBackground')}
 	class={cn('inline-flex items-center gap-2xs', className)}
 >
-	<ActiveButton
-		variant="outline"
-		active={canvasBackground.grid}
-		class="h-control-sm px-xs"
-		onclick={() => canvasBackground.toggleGrid()}
-	>
-		{#snippet icon()}<Icon name="fa-border-all" size="sm" />{/snippet}
-		Grid
-	</ActiveButton>
-
 	<Popover bind:open={pickerOpen} align="end" padding="sm">
 		{#snippet trigger({ toggle })}
 			<Button
@@ -44,7 +35,7 @@
 				onclick={toggle}
 			>
 				<Icon name="fa-palette" size="sm" />
-				{surfaceLabel(canvasBackground.surface)}
+				{t(surfaceLabel(canvasBackground.surface))}
 				<Icon name="fa-chevron-down" size="sm" />
 			</Button>
 		{/snippet}
@@ -54,8 +45,8 @@
 				{@const chosen = canvasBackground.surface === key}
 				<button
 					type="button"
-					title={label}
-					aria-label={label}
+					title={t(label)}
+					aria-label={t(label)}
 					aria-pressed={chosen}
 					class={cn(canvasSurfaceVariants({ surface: key }), canvasSwatchVariants({ chosen }))}
 					onclick={() => choose(key)}

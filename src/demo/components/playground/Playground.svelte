@@ -1,4 +1,5 @@
 <script lang="ts" generics="T extends ReadonlyArray<ControlDef>">
+	import { t } from '../../i18n';
 	import { untrack, type Snippet } from 'svelte';
 	import { ActiveButton, Heading, Icon } from '$lib';
 	import { cn } from '$lib/utils/cn';
@@ -43,10 +44,10 @@
 	let raw = $state<Record<string, ControlPrimitive>>(untrack(() => startingValues(controls)));
 	let resizable = $state(false);
 
-	const current = $derived(typedValues(controls, raw));
+	let current = $derived(typedValues(controls, raw));
 	// A demo is printed from its own preview. Without one (a Playground built outside a demo file)
 	// the component is described from its controls alone.
-	const snippet = $derived.by(() => {
+	let snippet = $derived.by(() => {
 		if (template === undefined) {
 			return withImports(generateMarkup(name, controls, raw, extraAttrs));
 		}
@@ -56,11 +57,12 @@
 	});
 </script>
 
-<div class="flex flex-col gap-xl">
-	<div class={playgroundLayoutVariants()}>
+<div class={playgroundLayoutVariants()}>
+	<!-- Preview, code and the example sections share one column, so every box has the same width. -->
+	<div class="flex min-w-0 flex-col gap-xl">
 		<div class="flex min-w-0 flex-col gap-md">
 			<div class="flex items-center justify-between gap-md">
-				<Heading level={2} size="xs">Preview</Heading>
+				<Heading level={2} size="xs">{t('components.preview')}</Heading>
 				<ActiveButton
 					variant="ghost"
 					active={resizable}
@@ -68,7 +70,7 @@
 					onclick={() => (resizable = !resizable)}
 				>
 					{#snippet icon()}<Icon name="fa-up-right-and-down-left-from-center" size="sm" />{/snippet}
-					Resize
+					{t('components.resize')}
 				</ActiveButton>
 			</div>
 			<PreviewCanvas {resizable} class={cn(playgroundStageVariants(), canvasClass)}>
@@ -76,14 +78,14 @@
 			</PreviewCanvas>
 			<CodePreview code={snippet} />
 		</div>
-		<aside class="lg:sticky lg:top-20">
-			<PropsPanel
-				{controls}
-				values={raw}
-				onchange={(key, value) => (raw[key] = value)}
-				onreset={() => (raw = startingValues(controls))}
-			/>
-		</aside>
+		{@render children?.()}
 	</div>
-	{@render children?.()}
+	<aside class="lg:sticky lg:top-20">
+		<PropsPanel
+			{controls}
+			values={raw}
+			onchange={(key, value) => (raw[key] = value)}
+			onreset={() => (raw = startingValues(controls))}
+		/>
+	</aside>
 </div>

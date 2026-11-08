@@ -1,18 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { parseGrid, parseSurface } from './canvasBackground.svelte';
+import { parseSurface } from './canvasBackground.svelte';
 import { isCanvasSurface, surfaceLabel } from './canvasSurfaces';
 
 describe('canvas background storage', () => {
-	it('keeps the grid unless it was switched off', () => {
-		expect(parseGrid('off')).toBe(false);
-		expect(parseGrid('on')).toBe(true);
-		expect(parseGrid(null)).toBe(true);
-	});
-
 	it('falls back to the default surface for anything it does not know', () => {
 		expect(parseSurface('inverse')).toBe('inverse');
-		expect(parseSurface('bg-surface')).toBe('canvas');
-		expect(parseSurface(null)).toBe('canvas');
+		expect(parseSurface('bg-surface')).toBe('surface');
+		expect(parseSurface(null)).toBe('surface');
 	});
 });
 
