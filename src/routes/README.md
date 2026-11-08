@@ -9,10 +9,17 @@ The SvelteKit routes of the demo site. Everything here is built from library com
 | `/demo/<category>`             | `demo/[category]`             | gallery of a category's families                                                                                                                                    |
 | `/demo/<category>/<component>` | `demo/[category]/[component]` | the playground of one family                                                                                                                                        |
 | `/demo/tokens`                 | `demo/tokens`                 | every design token, read from the stylesheets                                                                                                                       |
+| `/demo/tokens/<family>`        | `demo/tokens/[family]`        | one token family (colour roles, palette, spacing, radius, elevation, layers, motion) on its own page                                                                |
 | `/demo/helpers`                | `demo/helpers`                | every helper, live, with its snippet                                                                                                                                |
 | `/demo/pages`                  | `demo/pages`                  | complete pages that use nothing but the kit                                                                                                                         |
 
 Routes are dynamic: the registry in `src/demo/registry` drives the sidebar, the breadcrumb, the ⌘K palette and the 404s.
+
+`[category]/[component]/+page.server.ts` reads the component's doc comment and props from its source at build time and feeds `ComponentDocs`. `sitemap.xml/` and `robots.txt/` are prerendered endpoints.
+
+## Two languages
+
+Every route above also exists under `/fr/...`: `src/hooks.ts` reroutes `/fr/x` to the route of `/x`, `+layout.ts` loads the messages of the page's language, and `+layout.svelte` keeps `<html lang>` in step. The complete pages below are English only, so they keep one URL and may use plain `/demo/pages/...` links; everything else links through `href()` from `$demo/i18n`.
 
 ## Complete pages
 

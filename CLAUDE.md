@@ -48,17 +48,21 @@ src/
 ├── demos/<category>/<Name>.demo.svelte   # one playground per family
 ├── demo/                           # demo site infrastructure, alias $demo — outside src/lib, so svelte-package never ships it
 │   ├── index.ts                    # public barrel for demo files and routes (not the parsers/scanners inside)
-│   ├── components/<camelName>/     # Playground, PropsPanel, CodePreview, DemoSection, PreviewCanvas, CanvasSwitch, ComponentGrid, TokenTable: <Name>.svelte + variants.ts + index.ts
+│   ├── components/<camelName>/     # Playground, PropsPanel, CodePreview, DemoSection, PreviewCanvas, CanvasSwitch, ComponentGrid, ComponentDocs, LanguageSwitch, TokenTable: <Name>.svelte + variants.ts + index.ts
 │   ├── controls/ codegen/          # defineControls + control types · generateMarkup + withImports (the code under a preview)
 │   ├── canvas/ theme/ toaster/     # preview ground store · theme store · shell Toaster position store
-│   ├── seo/                        # <Seo> (title, description, canonical, Open Graph, Twitter, JSON-LD) + site constants; every route renders one
+│   ├── seo/                        # <Seo> (title, description, canonical, robots, hreflang, Open Graph, Twitter, JSON-LD) + site constants + meta.ts (page titles/descriptions, noindex list) + sitemap; every route renders one
+│   ├── i18n/                       # English + French (svelte-i18n): t(), href(), /fr URL helpers, messages/<lang>/<area>.json — see its README
+│   ├── docs/                       # reads a component's doc comment and props from its source, for the component pages
 │   ├── registry/                   # categories (the registry data), lookups, hrefs, demo-file loaders, sidebar filter
 │   ├── tooling/ template/          # the build-time walker (vite plugin `demoCodePlugin`) that derives each demo's code from its own markup · the template it writes and the renderer that prints it
 │   ├── tokens/                     # reads src/lib/tokens/*.css into families for /demo/tokens
 │   └── utils/                      # copyFeedback, elementSize, safeStorage
+├── hooks.ts / hooks.server.ts      # `reroute` serves /fr/* from the same routes · writes <html lang>
 ├── routes/+page.svelte             # / — the library's presentation page, components only
 └── routes/demo/…                   # /demo, /demo/[category], /demo/[category]/[component], /demo/tokens, /demo/pages, /demo/helpers
 scripts/audit/                      # `pnpm audit:variants` — cross-checks every variants.ts against its siblings
+scripts/seo/                        # `pnpm audit:seo` — reads build/ and checks titles, descriptions, canonicals, hreflang, h1, sitemap, links
 docs/screenshots/                   # the images the root README shows (light + dark)
 .claude/                            # agents (reviewers) and skills (procedures) for working on this repo — see its README
 README.md                           # root, plus one per major folder: lib, tokens, components + each category, utils, state, validation, format, data, timing, code, demos, demo, routes, scripts
@@ -277,10 +281,11 @@ Adding a **helper**: put it in the matching `src/lib/<group>/` folder (`state`, 
 - `/demo` overview → `/demo/<category>` gallery → `/demo/<category>/<component>` playground. Routes are dynamic; the registry drives sidebar, breadcrumbs, ⌘K palette and 404s.
 - `Playground` props: `name`, `controls` (from `defineControls`), `preview` snippet receiving typed values, `canvasClass`, `children` for extra sections.
 - Control types: `select` (options), `boolean`, `text`, `number` (min/max/step). A control named `children` is rendered as element content in the generated code.
-- A control may also carry `initial` (what the panel opens and resets on, while `default` stays the component's own default that the code omits), `excludeFromCode` (drives the preview only), and, for a `boolean`, `snippet` (written as a `{#snippet name()}` block when on) or `attr` (written as that attribute when on). `Playground` takes `extraAttrs` for what a control cannot spell (`bind:value`, `{items}`). Two switches in the demo header and the Playground — `CanvasSwitch` (dot grid + surface, persisted) and `Resize` — act on every `PreviewCanvas`. **Demo code is derived, never written**: the build walks the `preview` snippet and each `DemoSection` and prints the markup, imports and script they lean on (defaults omitted, `$lib/state` → `@mirabelle-labs/vital-ui/state`). A demo never passes `code=`, `template=` or `source=` (the build refuses it). A section whose markup needs demo-site code (`$demo`, relative imports) gets no **Source**. Give a section a string-literal `title`. `/demo/tokens` lists every token of `src/lib/tokens/` from the stylesheets themselves.
+- A control may also carry `initial` (what the panel opens and resets on, while `default` stays the component's own default that the code omits), `excludeFromCode` (drives the preview only), and, for a `boolean`, `snippet` (written as a `{#snippet name()}` block when on) or `attr` (written as that attribute when on). `Playground` takes `extraAttrs` for what a control cannot spell (`bind:value`, `{items}`). Two switches in the demo header and the Playground — `CanvasSwitch` (preview surface, persisted) and `Resize` — act on every `PreviewCanvas`. **Demo code is derived, never written**: the build walks the `preview` snippet and each `DemoSection` and prints the markup, imports and script they lean on (defaults omitted, `$lib/state` → `@mirabelle-labs/vital-ui/state`). A demo never passes `code=`, `template=` or `source=` (the build refuses it). A section whose markup needs demo-site code (`$demo`, relative imports) gets no **Source**. Give a section a string-literal `title`. `/demo/tokens` lists every token of `src/lib/tokens/` from the stylesheets themselves.
 - A `DemoSection` `description` is plain prose that names props in **backticks** — `description="Pass \`current\` to mark the page you are on."`— and`DemoSection`renders those segments as inline`Code`. One unclosed backtick swallows the rest of the sentence, so the count has to stay even.
 - Demo infrastructure lives in `src/demo` and is imported as `$demo` (`import { Playground, DemoSection, defineControls } from '$demo'`); library code stays `$lib`. Never put demo code under `src/lib`.
 - Every route renders `<Seo title description>` from `$demo` instead of a bare `<title>`: the title names the thing and the site, the description is a sentence under 160 characters. `sitemap.xml` and `robots.txt` are prerendered endpoints; a dynamic route exports `entries` so the build visits every page, and a route that reads `url.searchParams` guards it with `browser` so it can still be prerendered.
+- **Two languages, one set of routes.** `/fr/...` is served by the same routes through `reroute`, and only the docs are translated: the example apps under `/demo/pages/<slug>` stay English with one URL. Text goes through `t('area.key')` and internal links through `href('/demo/…')`, both from `$demo/i18n`; the English lives in `messages/en/`, never in the markup. Text that comes from data (registry descriptions, `DemoSection` titles) stays in the data and its French is filed under a computed key in `messages/fr/dyn.json`. `i18n.test.ts` fails on a missing key. Every page renders `<Seo>`, which writes the canonical and the `hreflang` alternates; `pnpm build && pnpm audit:seo` checks them.
 - The demo shell dogfoods the library (Sidebar, Breadcrumb, Drawer, CommandPalette, Toaster, IconButton…). Theme toggle persists `localStorage.theme`; `app.html` applies it before hydration.
 
 ## 6. Forbidden
@@ -316,6 +321,7 @@ pnpm lint:fix     # prettier --write + eslint --fix
 pnpm test:run     # vitest: registry ↔ demos consistency + mount every demo
 pnpm build        # production build
 pnpm audit:variants  # cross-checks every variants.ts against its siblings (size↔height, control text/padding, defaults, axis names, colour, states); prints only outliers
+pnpm audit:seo       # after pnpm build: titles, descriptions, canonicals, hreflang, one h1, sitemap, noindex, internal links; exits 1 on any error
 ```
 
 ## 8. Agents and skills
