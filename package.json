@@ -73,6 +73,7 @@
 		"test:run": "vitest run",
 		"test:coverage": "vitest run --coverage",
 		"audit:variants": "node scripts/audit/index.ts",
+		"audit:seo": "node scripts/seo/audit.mjs",
 		"lint:fix": "prettier --write . && eslint --fix ."
 	},
 	"peerDependencies": {

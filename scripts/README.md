@@ -21,3 +21,7 @@ pnpm audit:variants -- --all       # include the baseline
 ```
 
 A finding is either fixed or recorded in `audit/baseline.json` with the reason it is intentional. Files: `index.ts` (entry and reporting), `checks.ts` (the checks), `classes.ts` (class-string parsing), `parseVariants.ts` (reads every `cva()`).
+
+## `seo/`: `pnpm build && pnpm audit:seo`
+
+Reads the prerendered HTML in `build/` and writes `seo-audit/` (`routes.json`, `routes.csv`, duplicate titles and descriptions, missing metadata, indexing, rendering and internal links). Exits 1 on any of: missing or duplicate title or description, canonical that is not the page's own URL, a page without exactly one `h1`, a `noindex` page in the sitemap or an indexable page missing from it, invalid JSON-LD, a component page without its import line, breadcrumb or category link, and any broken internal link. No dependencies.

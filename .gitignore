@@ -29,3 +29,4 @@ nul
 *.ps1
 # Local-only demo page, never versioned
 src/routes/demo/pages/(full)/axle/
+seo-audit/
