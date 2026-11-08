@@ -1,30 +1,35 @@
 <script lang="ts">
 	import { SectionHeader, Badge, Skeleton, Alert, FlexCol } from '$lib';
-	import { Seo, breadcrumbList, demoLoader } from '$demo';
+	import { ComponentDocs, Seo, breadcrumbList, demoLoader } from '$demo';
+	import { PAGES } from '../../pages/pages';
+	import { t } from '$demo/i18n';
 	import type { PageData } from './$types';
 
 	const { data }: { data: PageData } = $props();
 
-	const demo = $derived(demoLoader(data.category.slug, data.component.name)?.());
-	const seoDescription = $derived(
-		`${data.component.description} Live playground, props and copy-paste code from the ${data.category.label} components of Vital UI.`
+	let demo = $derived(demoLoader(data.category.slug, data.component.name)?.());
+	let pages = $derived(
+		PAGES.filter((entry) => entry.uses.includes(data.component.name)).map((entry) => ({
+			title: entry.title,
+			href: entry.href
+		}))
 	);
 </script>
 
 <Seo
-	title="{data.component.name} — Svelte 5 component · Vital UI"
-	description={seoDescription}
+	title={data.meta.title}
+	description={data.meta.description}
 	jsonLd={breadcrumbList([
 		{ name: 'Vital UI', path: '/' },
-		{ name: 'Components', path: '/demo' },
-		{ name: data.category.label, path: `/demo/${data.category.slug}` },
+		{ name: t('common.components'), path: '/demo' },
+		{ name: t(data.category.label), path: `/demo/${data.category.slug}` },
 		{ name: data.component.name, path: `/demo/${data.category.slug}/${data.component.slug}` }
 	])}
 />
 
-<SectionHeader title={data.component.name} description={data.component.description}>
+<SectionHeader as="h1" title={data.meta.h1} description={t(data.component.description)}>
 	{#snippet actions()}
-		<Badge color="primary">{data.category.label}</Badge>
+		<Badge color="primary">{t(data.category.label)}</Badge>
 	{/snippet}
 </SectionHeader>
 
@@ -38,8 +43,18 @@
 		{@const Demo = module.default}
 		<Demo />
 	{:catch err}
-		<Alert color="danger" title="Demo failed to load"
+		<Alert color="danger" title={t('docs.demoFailedToLoad')}
 			>{err instanceof Error ? err.message : String(err)}</Alert
 		>
 	{/await}
+{/if}
+
+{#if data.doc}
+	<ComponentDocs
+		category={data.category}
+		component={data.component}
+		doc={data.doc}
+		related={data.related}
+		{pages}
+	/>
 {/if}

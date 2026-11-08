@@ -1,5 +1,6 @@
 export { CanvasSwitch } from './canvasSwitch';
 export { CodePreview } from './codePreview';
+export { ComponentDocs } from './componentDocs';
 export { ComponentGrid } from './componentGrid';
 export { DemoSection } from './demoSection';
 export { Playground } from './playground';

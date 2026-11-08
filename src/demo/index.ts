@@ -3,6 +3,7 @@
 export {
 	CanvasSwitch,
 	CodePreview,
+	ComponentDocs,
 	ComponentGrid,
 	DemoSection,
 	Playground,
@@ -48,3 +49,4 @@ export {
 	homeJsonLd
 } from './seo';
 export type { CategoryMeta, PageMeta } from './seo';
+export type { ComponentDoc, DocProp } from './docs';
