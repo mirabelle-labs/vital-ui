@@ -1,9 +1,4 @@
 <script lang="ts">
-	const PLAN_TAGLINES: Record<string, string> = {
-		Starter: 'get going',
-		Pro: 'scale up',
-		Enterprise: 'go global'
-	};
 	import {
 		Card,
 		CardHeader,
@@ -18,6 +13,12 @@
 		FlexCol
 	} from '$lib';
 	import { Playground, DemoSection, defineControls } from '$demo';
+
+	const PLAN_TAGLINES: Record<string, string> = {
+		Starter: 'get going',
+		Pro: 'scale up',
+		Enterprise: 'go global'
+	};
 
 	const controls = defineControls([
 		{ name: 'variant', type: 'select', options: ['default', 'outline'], default: 'default' },

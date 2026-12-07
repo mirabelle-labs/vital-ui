@@ -10,6 +10,8 @@
 
 	/** Area / time-series chart (SVG, no deps). */
 	interface Props {
+		/** Accessible name of the chart. */
+		label?: string;
 		data: number[];
 		/** X axis labels (evenly spread). */
 		labels?: string[];
@@ -17,7 +19,7 @@
 		class?: string;
 	}
 
-	const { data, labels, color, class: className }: Props = $props();
+	const { data, labels, color, label, class: className }: Props = $props();
 
 	const uid = $props.id();
 	const gradientId = $derived(`area-${uid}`);
@@ -52,7 +54,7 @@
 		class="w-full h-auto"
 		preserveAspectRatio="none"
 		role="img"
-		aria-label="Area chart"
+		aria-label={label ?? 'Area chart'}
 	>
 		<defs>
 			<linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">

@@ -34,6 +34,6 @@
 		>
 	{/if}
 	{#if status}
-		<span class={avatarStatusVariants({ status })} title={status}></span>
+		<span class={avatarStatusVariants({ status })} role="img" aria-label={status}></span>
 	{/if}
 </span>

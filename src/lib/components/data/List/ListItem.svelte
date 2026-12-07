@@ -87,7 +87,9 @@
 	{/if}
 {/snippet}
 
-{#if href}
+{#if href && disabled}
+	<a aria-disabled="true" role="link" class={classes}>{@render content()}</a>
+{:else if href}
 	<a {href} aria-current={active ? 'page' : undefined} class={classes}>{@render content()}</a>
 {:else if onclick}
 	<button type="button" {disabled} {onclick} class={classes}>{@render content()}</button>

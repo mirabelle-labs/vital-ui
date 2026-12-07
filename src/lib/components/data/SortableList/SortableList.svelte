@@ -94,6 +94,7 @@
 			queueMicrotask(() => document.getElementById(`${uid}-grip-${to}`)?.focus());
 		} else if (grabbedIdx === i && e.key === 'Escape') {
 			items = snapshot;
+			onreorder?.(snapshot);
 			grabbedIdx = -1;
 			announce = 'Reorder cancelled';
 		}
@@ -101,7 +102,7 @@
 </script>
 
 <ul class={cn(sortableListVariants(), className)}>
-	{#each items as it, i (it)}
+	{#each items as it, i (i)}
 		<li
 			draggable="true"
 			ondragstart={(e) => onDragStart(i, e)}

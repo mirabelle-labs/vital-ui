@@ -27,12 +27,16 @@
 	}
 
 	const { status, count, placement, class: className, children }: Props = $props();
+
+	const MAX_COUNT = 99;
+
+	let countLabel = $derived(count !== undefined && count > MAX_COUNT ? `${MAX_COUNT}+` : count);
 </script>
 
 <div class={cn(overlayBadgeVariants(), className)}>
 	{@render children?.()}
 	{#if count !== undefined}
-		<span class={overlayBadgeCountVariants({ placement })}>{count}</span>
+		<span class={overlayBadgeCountVariants({ placement })}>{countLabel}</span>
 	{:else if status}
 		<span class={overlayBadgeDotVariants({ status, placement })}></span>
 	{/if}

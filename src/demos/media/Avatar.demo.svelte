@@ -1,15 +1,4 @@
 <script lang="ts">
-	// The overflow chip matches the avatar size of its group.
-	function overflowChipSize(size: 'sm' | 'md' | 'lg'): string {
-		if (size === 'sm') {
-			return 'size-3xl';
-		}
-		if (size === 'md') {
-			return 'size-10';
-		}
-
-		return 'size-4xl';
-	}
 	import { Avatar, AvatarGroup, FlexRow } from '$lib';
 	import { Playground, DemoSection, defineControls } from '$demo';
 
@@ -27,6 +16,18 @@
 	]);
 
 	const IMG = 'https://api.dicebear.com/9.x/notionists/svg?seed=vital';
+
+	// The overflow chip matches the avatar size of its group.
+	function overflowChipSize(size: 'sm' | 'md' | 'lg'): string {
+		if (size === 'sm') {
+			return 'size-3xl';
+		}
+		if (size === 'md') {
+			return 'size-10';
+		}
+
+		return 'size-4xl';
+	}
 </script>
 
 <Playground name="Avatar" {controls}>
@@ -61,7 +62,7 @@
 					<Avatar initials="JW" {size} />
 					<Avatar initials="KP" {size} />
 					<span
-						class="inline-flex items-center justify-center rounded-full bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-200 text-[11px] font-semibold {overflowChipSize(
+						class="inline-flex items-center justify-center rounded-full bg-surface-2 text-fg-muted text-[11px] font-semibold {overflowChipSize(
 							size
 						)}">+5</span
 					>

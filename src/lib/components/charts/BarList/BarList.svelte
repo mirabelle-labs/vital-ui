@@ -44,7 +44,7 @@
 </script>
 
 <div class={cn(barListVariants(), className)}>
-	{#each items as it, i (it.label)}
+	{#each items as it, i (i)}
 		<div class={barListItemVariants()}>
 			<div class={barListRowVariants()}>
 				<span class={barListLabelVariants({ mono })}>{it.label}</span>

@@ -11,13 +11,15 @@
 	export type BarDatum = { label: string; value: number };
 
 	interface Props {
+		/** Accessible name of the chart. */
+		label?: string;
 		data: BarDatum[];
 		/** Index to emphasise; 'max' (default) picks the highest value, 'none' disables. */
 		highlight?: number | 'max' | 'none';
 		class?: string;
 	}
 
-	const { data, highlight = 'max', class: className }: Props = $props();
+	const { data, highlight = 'max', label, class: className }: Props = $props();
 
 	const SLOT = 44;
 	const BAR_W = 28;
@@ -45,7 +47,7 @@
 </script>
 
 <div class={cn(barChartVariants(), className)}>
-	<svg viewBox="0 0 {w} 150" class="w-full h-auto" role="img" aria-label="Bar chart">
+	<svg viewBox="0 0 {w} 150" class="w-full h-auto" role="img" aria-label={label ?? 'Bar chart'}>
 		<line
 			x1="0"
 			y1={BASE_Y}
@@ -80,6 +82,6 @@
 		{/each}
 	</svg>
 	<div class={chartAxisLabelsVariants()}>
-		{#each data as d (d.label)}<span>{d.label}</span>{/each}
+		{#each data as d, i (i)}<span>{d.label}</span>{/each}
 	</div>
 </div>

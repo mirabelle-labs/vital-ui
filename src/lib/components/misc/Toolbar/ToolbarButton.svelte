@@ -20,15 +20,7 @@
 		children?: Snippet;
 	}
 
-	const {
-		active = false,
-		label,
-		title,
-		size,
-		class: className,
-		children,
-		...rest
-	}: Props = $props();
+	const { active, label, title, size, class: className, children, ...rest }: Props = $props();
 
 	const toolbar = getToolbarContext();
 	const resolvedSize = $derived(size ?? toolbar?.size);
@@ -40,7 +32,10 @@
 	{title}
 	aria-label={title}
 	aria-pressed={active}
-	class={cn(toolbarButtonVariants({ size: resolvedSize, active, labelled }), className)}
+	class={cn(
+		toolbarButtonVariants({ size: resolvedSize, active: active ?? false, labelled }),
+		className
+	)}
 	{...rest}
 >
 	{#if labelled}

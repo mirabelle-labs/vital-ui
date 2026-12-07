@@ -25,6 +25,8 @@
 	};
 
 	interface Props {
+		/** Accessible name of the chart. */
+		label?: string;
 		segments: DonutSegment[];
 		centerValue?: string;
 		centerLabel?: string;
@@ -32,7 +34,14 @@
 		class?: string;
 	}
 
-	const { segments, centerValue, centerLabel, legend = true, class: className }: Props = $props();
+	const {
+		segments,
+		centerValue,
+		centerLabel,
+		legend = true,
+		label,
+		class: className
+	}: Props = $props();
 
 	const RADIUS = 15.9155; // circumference = 100 → dasharray in percent
 	const START_OFFSET = 25; // start at 12 o'clock
@@ -59,8 +68,8 @@
 
 <div class={cn(donutChartVariants(), className)}>
 	<div class={donutChartRingVariants()}>
-		<svg viewBox="0 0 36 36" class="w-32 h-32" role="img" aria-label="Donut chart">
-			{#each arcs as a (a.label)}
+		<svg viewBox="0 0 36 36" class="w-32 h-32" role="img" aria-label={label ?? 'Donut chart'}>
+			{#each arcs as a, i (i)}
 				<circle
 					cx="18"
 					cy="18"
@@ -83,7 +92,7 @@
 	</div>
 	{#if legend}
 		<div class={donutChartLegendVariants()}>
-			{#each arcs as a (a.label)}
+			{#each arcs as a, i (i)}
 				<span class={donutChartLegendItemVariants()}>
 					<span class={cn(donutChartLegendDotVariants(), a.dot)}></span>
 					<span class={donutChartLegendLabelVariants()}>{a.label}</span>

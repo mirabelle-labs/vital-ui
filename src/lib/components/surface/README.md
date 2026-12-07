@@ -1,11 +1,10 @@
 # Surface
 
-Cards composed from header, bars, body and footer. 2 families, all exported from `@mirabelle-labs/vital-ui`.
+Cards composed from header, bars, body and footer. 1 family, all exported from `@mirabelle-labs/vital-ui`.
 
-| Family                 | What it is                                                          | Parts                                             |
-| ---------------------- | ------------------------------------------------------------------- | ------------------------------------------------- |
-| [`Card`](./Card)       | Bordered surface with optional header, body padding and footer bar. | `CardHeader`, `CardBody`, `CardFooter`, `CardBar` |
-| [`CardBar`](./CardBar) | Control row attached to the top or the bottom of a Card.            | —                                                 |
+| Family           | What it is                                                          | Parts                                             |
+| ---------------- | ------------------------------------------------------------------- | ------------------------------------------------- |
+| [`Card`](./Card) | Bordered surface with optional header, body padding and footer bar. | `CardHeader`, `CardBody`, `CardFooter`, `CardBar` |
 
 ## Layout of a family
 

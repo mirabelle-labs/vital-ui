@@ -16,14 +16,21 @@
 		name: string;
 		size?: IconVariants['size'];
 		weight?: IconVariants['weight'];
+		/** Accessible name; without it the icon is decorative. */
+		label?: string;
 		class?: string;
 		/** Extra classes on the inner <i> glyph. */
 		iconClass?: string;
 	}
 
-	const { name, size, weight, class: className, iconClass }: Props = $props();
+	const { name, size, weight, label, class: className, iconClass }: Props = $props();
 </script>
 
-<span class={cn(iconWrapperVariants({ size }), className)} aria-hidden="true">
+<span
+	class={cn(iconWrapperVariants({ size }), className)}
+	role={label ? 'img' : undefined}
+	aria-label={label}
+	aria-hidden={label ? undefined : 'true'}
+>
 	<i class={cn(iconGlyphVariants({ size }), iconWeightVariants({ weight }), name, iconClass)}></i>
 </span>
