@@ -1,4 +1,6 @@
 // Toast store — Svelte 5 runes module. Import `toast()` anywhere; mount <Toaster /> once.
+import { after } from '$lib/timing';
+
 export type ToastType = 'info' | 'success' | 'warning' | 'danger';
 
 /** Free-form data carried by a toast — ids, a link, analytics tags — for whoever reads `toasts.items`. */
@@ -13,8 +15,7 @@ export type ToastData = {
 	meta?: ToastMeta;
 };
 
-/** What a shorthand takes: `toast.success({
-title, description?, duration?, meta? })`. */
+/** What a shorthand takes: `title`, `description?`, `duration?` and `meta?`. */
 export type ToastMessage = {
 	title: string;
 	description?: string;
@@ -57,7 +58,7 @@ function push(opts: ToastOptions): number {
 		}
 	];
 	if (duration > 0) {
-		setTimeout(() => toasts.dismiss(id), duration);
+		after(duration, () => toasts.dismiss(id));
 	}
 	return id;
 }

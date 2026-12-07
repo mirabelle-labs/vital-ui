@@ -1,7 +1,8 @@
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import { onDestroy, type Snippet } from 'svelte';
 	import { scale } from 'svelte/transition';
 	import { cn } from '$lib/utils/cn';
+	import { after } from '$lib/timing';
 	import {
 		hoverCardVariants,
 		hoverCardPanelVariants,
@@ -30,14 +31,14 @@
 	}: Props = $props();
 
 	let open = $state(false);
-	let timer: ReturnType<typeof setTimeout> | null = null;
+	let cancel: () => void = () => {};
 
-	function schedule(next: boolean, delay: number) {
-		if (timer !== null) {
-			clearTimeout(timer);
-		}
-		timer = setTimeout(() => (open = next), delay);
+	function schedule(next: boolean, wait: number) {
+		cancel();
+		cancel = after(wait, () => (open = next));
 	}
+
+	onDestroy(() => cancel());
 </script>
 
 <div

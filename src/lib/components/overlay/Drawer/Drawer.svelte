@@ -47,7 +47,8 @@
 		<button
 			transition:fade={{ duration: 150 }}
 			class={drawerBackdropVariants()}
-			aria-label="Close"
+			tabindex="-1"
+			aria-hidden="true"
 			onclick={() => (open = false)}
 		></button>
 		<div

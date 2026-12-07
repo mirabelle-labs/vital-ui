@@ -70,13 +70,6 @@
 			return;
 		}
 		input?.focus();
-		const onKey = (e: KeyboardEvent) => {
-			if (e.key === 'Escape') {
-				open = false;
-			}
-		};
-		window.addEventListener('keydown', onKey);
-		return () => window.removeEventListener('keydown', onKey);
 	});
 </script>
 
@@ -85,7 +78,8 @@
 		<button
 			transition:fade={{ duration: 120 }}
 			class={commandBackdropVariants()}
-			aria-label="Close"
+			tabindex="-1"
+			aria-hidden="true"
 			onclick={() => (open = false)}
 		></button>
 		<div
@@ -105,12 +99,18 @@
 					stroke-width="2"
 					stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg
 				>
-				<input bind:this={input} bind:value={query} {placeholder} class={commandInputVariants()} />
+				<input
+					bind:this={input}
+					bind:value={query}
+					{placeholder}
+					aria-label={placeholder}
+					class={commandInputVariants()}
+				/>
 				<Kbd size="sm" class="shrink-0">esc</Kbd>
 			</div>
 			<div class={commandListVariants()}>
 				{@render children?.()}
-				{#if matches === 0}
+				{#if matches === 0 && query !== ''}
 					<p class={commandEmptyVariants()}>No results for "{query}"</p>
 				{/if}
 			</div>

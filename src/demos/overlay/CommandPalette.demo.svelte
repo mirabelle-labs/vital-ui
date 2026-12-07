@@ -17,7 +17,8 @@
 		{
 			name: 'hotkey',
 			type: 'boolean',
-			default: false,
+			default: true,
+			initial: false,
 			label: 'Bind ⌘K (the site layout already does)'
 		}
 	]);
