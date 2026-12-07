@@ -12,17 +12,20 @@
 		max?: number;
 		color?: ProgressFillVariants['color'];
 		size?: ProgressVariants['size'];
+		/** Accessible name of the progress bar. */
+		label?: string;
 		class?: string;
 	}
 
-	const { value = 0, max = 100, color, size, class: className }: Props = $props();
+	const { value = 0, max = 100, color, size, label, class: className }: Props = $props();
 
-	const pct = $derived(Math.max(0, Math.min(100, (value / max) * 100)));
+	const pct = $derived(max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0);
 </script>
 
 <div
 	class={cn(progressVariants({ size }), className)}
 	role="progressbar"
+	aria-label={label}
 	aria-valuenow={value}
 	aria-valuemin={0}
 	aria-valuemax={max}

@@ -18,6 +18,7 @@
 		{ name: 'variant', type: 'select', options: bannerVariantOptions, default: 'solid' },
 		{ name: 'color', type: 'select', options: bannerColorOptions, default: 'primary' },
 		{ name: 'size', type: 'select', options: bannerSizeOptions, default: 'md' },
+		{ name: 'width', type: 'select', options: ['lg', 'xl', 'full'], default: 'xl' },
 		{
 			name: 'children',
 			type: 'text',
@@ -80,6 +81,7 @@
 			color={v.color}
 			variant={v.variant}
 			size={v.size}
+			width={v.width}
 			icon={v.icon ? megaphone : undefined}
 			action={v.action ? learnMore : undefined}
 			onclose={v.dismissible ? () => {} : undefined}

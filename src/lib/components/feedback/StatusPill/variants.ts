@@ -3,6 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 export const statusPillSizeOptions = ['sm', 'md', 'lg'] as const;
 export const statusPillStatusOptions = ['success', 'warning', 'danger', 'neutral'] as const;
 export type StatusPillStatus = (typeof statusPillStatusOptions)[number];
+export const statusPillDefaultStatus: StatusPillStatus = 'neutral';
 
 /**
  * A bordered pill carrying a live status. The dot itself is a <Dot>, so the

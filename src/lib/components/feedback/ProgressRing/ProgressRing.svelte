@@ -25,6 +25,8 @@
 		/** Stroke width in viewBox units. */
 		thickness?: number;
 		color?: ProgressRingArcVariants['color'];
+		/** Accessible name of the progress bar. */
+		label?: string;
 		class?: string;
 		children?: Snippet;
 	}
@@ -35,13 +37,14 @@
 		size = 112,
 		thickness = 3.5,
 		color,
+		label,
 		class: className,
 		children
 	}: Props = $props();
 
 	const RADIUS = 15.5;
 	const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
-	const pct = $derived(Math.max(0, Math.min(1, value / max)));
+	const pct = $derived(max > 0 ? Math.max(0, Math.min(1, value / max)) : 0);
 	const offset = $derived(CIRCUMFERENCE * (1 - pct));
 </script>
 
@@ -50,6 +53,7 @@
 	style:width="{size}px"
 	style:height="{size}px"
 	role="progressbar"
+	aria-label={label}
 	aria-valuenow={value}
 	aria-valuemin={0}
 	aria-valuemax={max}

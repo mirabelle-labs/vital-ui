@@ -25,12 +25,14 @@
 
 	const { level = 4, bars = 4, size, tone, class: className }: Props = $props();
 
+	const lit = $derived(Math.max(0, Math.min(bars, level)));
+
 	// Strong signal → success, a couple of bars → warning, less → danger.
 	function toneForLevel(): LatencyTone {
-		if (level >= bars - 1) {
+		if (lit >= bars - 1) {
 			return 'success';
 		}
-		if (level >= 2) {
+		if (lit >= 2) {
 			return 'warning';
 		}
 
@@ -43,11 +45,11 @@
 <div
 	class={cn(latencyIndicatorVariants({ size }), className)}
 	role="img"
-	aria-label="{level} of {bars} bars"
+	aria-label="{lit} of {bars} bars"
 >
 	{#each Array.from({ length: bars }) as _, i (i)}
 		<span
-			class={latencyBarVariants({ size, lit: i < level, tone: resolvedTone })}
+			class={latencyBarVariants({ size, lit: i < lit, tone: resolvedTone })}
 			style:height={LATENCY_BAR_HEIGHTS[i] ?? '100%'}
 		></span>
 	{/each}

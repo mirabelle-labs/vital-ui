@@ -27,8 +27,11 @@
 		onchange
 	}: Props = $props();
 
+	// The page the buttons act on: a stale `page` above `total` snaps to the last page.
+	const current = $derived(Math.min(Math.max(1, page), Math.max(1, total)));
+
 	function go(p: number) {
-		if (p < 1 || p > total || p === page) {
+		if (p < 1 || p > total || p === current) {
 			return;
 		}
 		page = p;
@@ -39,8 +42,12 @@
 
 	const items = $derived.by(() => {
 		const range: (number | typeof ELLIPSIS)[] = [];
-		const start = Math.max(2, page - siblings);
-		const end = Math.min(total - 1, page + siblings);
+		if (total < 1) {
+			return range;
+		}
+		const spread = Math.max(0, siblings);
+		const start = Math.max(2, current - spread);
+		const end = Math.min(total - 1, current + spread);
 		range.push(1);
 		if (start > 2) {
 			range.push(ELLIPSIS);
@@ -61,8 +68,8 @@
 <nav aria-label="Pagination" class={cn(paginationVariants(), className)}>
 	<button
 		type="button"
-		onclick={() => go(page - 1)}
-		disabled={page === 1}
+		onclick={() => go(current - 1)}
+		disabled={current <= 1}
 		aria-label="Previous"
 		class={paginationButtonVariants({ size, role: 'arrow' })}
 	>
@@ -83,8 +90,8 @@
 			<button
 				type="button"
 				onclick={() => go(p)}
-				aria-current={p === page ? 'page' : undefined}
-				class={paginationButtonVariants({ size, active: p === page })}
+				aria-current={p === current ? 'page' : undefined}
+				class={paginationButtonVariants({ size, active: p === current })}
 			>
 				{p}
 			</button>
@@ -92,8 +99,8 @@
 	{/each}
 	<button
 		type="button"
-		onclick={() => go(page + 1)}
-		disabled={page === total}
+		onclick={() => go(current + 1)}
+		disabled={current >= total}
 		aria-label="Next"
 		class={paginationButtonVariants({ size, role: 'arrow' })}
 	>
