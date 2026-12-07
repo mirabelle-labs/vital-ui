@@ -127,7 +127,7 @@
 	</span>
 {/snippet}
 
-{#snippet stars_(interactiveRow: boolean)}
+{#snippet starRow(interactiveRow: boolean)}
 	{#each stars as index (index)}
 		{#if interactiveRow}
 			<button
@@ -163,7 +163,7 @@
 		{onkeydown}
 		onmouseleave={() => (hovered = null)}
 	>
-		{@render stars_(true)}
+		{@render starRow(true)}
 	</div>
 {:else}
 	<div
@@ -171,6 +171,6 @@
 		role="img"
 		aria-label={label ?? `${value} out of ${max}`}
 	>
-		{@render stars_(false)}
+		{@render starRow(false)}
 	</div>
 {/if}

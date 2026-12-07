@@ -4,7 +4,7 @@
 
 	const controls = defineControls([
 		{ name: 'size', type: 'select', options: ['sm', 'md', 'lg'], default: 'md' },
-		{ name: 'placeholder', type: 'text', default: 'Add a tag…' },
+		{ name: 'placeholder', type: 'text', default: 'Add…', initial: 'Add a tag…' },
 		{ name: 'clearable', type: 'boolean', default: true },
 		{ name: 'invalid', type: 'boolean', default: false },
 		{ name: 'disabled', type: 'boolean', default: false }

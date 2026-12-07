@@ -69,7 +69,7 @@
 	function onSearchKey(e: KeyboardEvent) {
 		if (e.key === 'ArrowDown') {
 			e.preventDefault();
-			highlightIndex = Math.min(highlightIndex + 1, filtered.length - 1);
+			highlightIndex = Math.min(highlightIndex + 1, Math.max(filtered.length - 1, 0));
 		} else if (e.key === 'ArrowUp') {
 			e.preventDefault();
 			highlightIndex = Math.max(highlightIndex - 1, 0);
@@ -128,7 +128,7 @@
 				/>
 			</div>
 			<ul class={comboboxListVariants()} role="listbox">
-				{#each filtered as o, i (o)}
+				{#each filtered as o, i (i)}
 					<li>
 						<button
 							type="button"

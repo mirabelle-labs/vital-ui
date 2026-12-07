@@ -4,7 +4,7 @@
 
 	const controls = defineControls([
 		{ name: 'size', type: 'select', options: ['sm', 'md', 'lg'], default: 'md' },
-		{ name: 'placeholder', type: 'text', default: 'Search projects…' },
+		{ name: 'placeholder', type: 'text', default: 'Search…', initial: 'Search projects…' },
 		{ name: 'kbd', type: 'text', default: '⌘K', label: 'Shortcut hint' },
 		{ name: 'loading', type: 'boolean', default: false },
 		{ name: 'invalid', type: 'boolean', default: false },

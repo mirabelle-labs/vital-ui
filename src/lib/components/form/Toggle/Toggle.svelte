@@ -18,16 +18,20 @@
 		size,
 		class: className,
 		children,
+		onclick,
 		...rest
 	}: Props = $props();
 </script>
 
 <button
 	type="button"
-	aria-pressed={pressed}
-	onclick={() => (pressed = !pressed)}
-	class={cn(toggleVariants({ variant, size, pressed }), className)}
 	{...rest}
+	aria-pressed={pressed}
+	onclick={(e) => {
+		pressed = !pressed;
+		onclick?.(e);
+	}}
+	class={cn(toggleVariants({ variant, size, pressed }), className)}
 >
 	{@render children?.()}
 </button>

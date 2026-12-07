@@ -95,7 +95,7 @@
 		{#if value.length === 0}
 			<span class={multiSelectPlaceholderVariants()}>{placeholder}</span>
 		{:else}
-			{#each shown as chip (chip)}
+			{#each shown as chip, i (i)}
 				<span class={multiSelectChipVariants()}>
 					{chip}
 					{#if !disabled}
@@ -172,7 +172,7 @@
 				</div>
 			{/if}
 			<ul class={multiSelectListVariants()} role="listbox" aria-multiselectable="true">
-				{#each filtered as o (o)}
+				{#each filtered as o, i (i)}
 					{@const checked = value.includes(o)}
 					<li>
 						<button

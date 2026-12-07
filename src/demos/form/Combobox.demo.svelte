@@ -4,8 +4,8 @@
 
 	const controls = defineControls([
 		{ name: 'size', type: 'select', options: ['sm', 'md', 'lg'], default: 'md' },
-		{ name: 'placeholder', type: 'text', default: 'Pick a framework…' },
-		{ name: 'empty', type: 'text', default: 'No match.' },
+		{ name: 'placeholder', type: 'text', default: 'Select…', initial: 'Pick a framework…' },
+		{ name: 'empty', type: 'text', default: 'No results.', initial: 'No match.' },
 		{ name: 'invalid', type: 'boolean', default: false },
 		{ name: 'disabled', type: 'boolean', default: false }
 	]);

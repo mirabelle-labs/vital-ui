@@ -31,7 +31,7 @@
 	{/snippet}
 
 	<DemoSection
-		title="Four states of one field"
+		title="The states of one field"
 		description="`help` and `error` are the same line in the same place — the error takes it over when there is one, so nothing below the input moves. `required` and `optional` mark the label instead."
 	>
 		<Grid cols={1} colsMd={2} gap="md">

@@ -61,7 +61,14 @@
 		onchange
 	}: Props = $props();
 
-	let view = $state(value ? new Date(value) : new Date());
+	// The calendar opens on the initial selection, or on today when there is none.
+	function initialMonth(): Date {
+		const selected = value ?? dates[0] ?? range[0] ?? range[1];
+
+		return selected ? new Date(selected) : new Date();
+	}
+
+	let view = $state(initialMonth());
 
 	const MONDAY = new Date(2024, 0, 1);
 	const today = new Date();
@@ -237,9 +244,16 @@
 
 	/** One step back or forward in what the panel counts: a month, a year or a page of years. */
 	function step(direction: 1 | -1) {
-		const [yearStep, monthStep] = { days: [0, 1], months: [1, 0], years: [YEARS_PER_PAGE, 0] }[
-			panel
-		];
+		let yearStep = 0;
+		let monthStep = 0;
+
+		if (panel === 'years') {
+			yearStep = YEARS_PER_PAGE;
+		} else if (panel === 'months') {
+			yearStep = 1;
+		} else {
+			monthStep = 1;
+		}
 
 		view = new Date(
 			view.getFullYear() + direction * yearStep,

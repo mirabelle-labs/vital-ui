@@ -4,7 +4,7 @@
 
 	const controls = defineControls([
 		{ name: 'size', type: 'select', options: ['sm', 'md', 'lg'], default: 'md' },
-		{ name: 'placeholder', type: 'text', default: 'Select a workspace…' },
+		{ name: 'placeholder', type: 'text', default: 'Select…', initial: 'Select a workspace…' },
 		{ name: 'clearable', type: 'boolean', default: false },
 		{ name: 'invalid', type: 'boolean', default: false },
 		{ name: 'disabled', type: 'boolean', default: false }

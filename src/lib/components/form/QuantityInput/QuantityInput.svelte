@@ -30,8 +30,20 @@
 		onchange
 	}: Props = $props();
 
+	// An inverted range collapses to `min`.
+	const upper = $derived(Math.max(min, max));
+
+	function clamp(next: number): number {
+		return Math.min(upper, Math.max(min, next));
+	}
+
+	// Bring an out-of-range initial value into range.
+	if (value !== clamp(value)) {
+		value = clamp(value);
+	}
+
 	function setValue(next: number) {
-		value = Math.min(max, Math.max(min, next));
+		value = clamp(next);
 		onchange?.(value);
 	}
 </script>
@@ -56,7 +68,7 @@
 	<button
 		type="button"
 		aria-label="Increase quantity"
-		disabled={disabled || value >= max}
+		disabled={disabled || value >= upper}
 		onclick={() => setValue(value + step)}
 		class={quantityInputButtonVariants({ size })}
 	>

@@ -113,7 +113,7 @@
 				<span class={transferListCountVariants()}>{panel.list.length}</span>
 			</div>
 			<div class={transferListBodyVariants()}>
-				{#each panel.list as item (item)}
+				{#each panel.list as item, i (i)}
 					{@const checked = panel.checked.includes(item)}
 					<div
 						role="option"

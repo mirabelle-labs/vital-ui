@@ -3,7 +3,7 @@
 	import { Playground, defineControls } from '$demo';
 
 	const controls = defineControls([
-		{ name: 'placeholder', type: 'text', default: 'Assign reviewers…' },
+		{ name: 'placeholder', type: 'text', default: 'Select…', initial: 'Assign reviewers…' },
 		{ name: 'maxChips', type: 'number', default: 3, min: 1, max: 6 },
 		{ name: 'searchable', type: 'boolean', default: true },
 		{ name: 'invalid', type: 'boolean', default: false },

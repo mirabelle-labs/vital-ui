@@ -27,6 +27,8 @@
 		/** Minimum distance kept between adjacent thumbs. */
 		minGap?: number;
 		color?: SliderRangeVariants['color'];
+		/** Accessible name given to every thumb. */
+		label?: string;
 		disabled?: boolean;
 		class?: string;
 		onchange?: (values: number[]) => void;
@@ -41,6 +43,7 @@
 		showValues = false,
 		minGap = 0,
 		color,
+		label,
 		disabled = false,
 		class: className,
 		onchange
@@ -49,12 +52,17 @@
 	let track = $state<HTMLElement>();
 	let dragging = $state(-1);
 
-	const pct = (v: number) => ((v - min) / (max - min)) * 100;
+	// Decimals kept when snapping to a step, so 0.1 + 0.2 never shows as 0.30000000000000004.
+	const FLOAT_PRECISION = 10;
+
+	const pct = (v: number) => (max > min ? ((v - min) / (max - min)) * 100 : 0);
 	const lo = $derived(values.length > 1 ? Math.min(...values) : min);
-	const hi = $derived(Math.max(...values));
+	const hi = $derived(values.length > 0 ? Math.max(...values) : min);
 
 	function clampFor(i: number, v: number) {
-		let x = Math.round((v - min) / step) * step + min;
+		const s = step > 0 ? step : 1;
+		let x = Math.round((v - min) / s) * s + min;
+		x = Number(x.toFixed(FLOAT_PRECISION));
 		x = Math.min(max, Math.max(min, x));
 		const prev = values[i - 1];
 		const next = values[i + 1];
@@ -68,7 +76,7 @@
 	}
 
 	function setThumb(i: number, v: number) {
-		if (locked.includes(i)) {
+		if (disabled || locked.includes(i)) {
 			return;
 		}
 		const next = values.slice();
@@ -160,15 +168,16 @@
 			<button
 				type="button"
 				role="slider"
+				aria-label={label}
 				aria-valuemin={min}
 				aria-valuemax={max}
 				aria-valuenow={v}
 				aria-disabled={disabled || locked.includes(i)}
-				tabindex={locked.includes(i) ? -1 : 0}
+				tabindex={locked.includes(i) || disabled ? -1 : 0}
 				onkeydown={(e) => onKey(i, e)}
 				onpointerdown={(e) => {
 					e.stopPropagation();
-					if (!locked.includes(i)) {
+					if (!locked.includes(i) && !disabled) {
 						dragging = i;
 					}
 				}}

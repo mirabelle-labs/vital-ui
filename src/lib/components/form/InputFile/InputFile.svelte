@@ -57,10 +57,13 @@
 	 */
 	const isInvalid = $derived(invalid ?? field?.invalid ?? false);
 
+	/** A drop bypasses the input's own `multiple` and `disabled`, so both are enforced here. */
 	function emit(files: FileList | null | undefined) {
-		if (files && files.length > 0) {
-			onfiles?.(Array.from(files));
+		if (disabled || !files || files.length === 0) {
+			return;
 		}
+		const list = Array.from(files);
+		onfiles?.(multiple ? list : list.slice(0, 1));
 	}
 </script>
 

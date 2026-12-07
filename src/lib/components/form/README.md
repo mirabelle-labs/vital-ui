@@ -9,7 +9,7 @@ Inputs, selection controls and rich pickers. 20 families, all exported from `@mi
 | [`Checkbox`](./Checkbox)           | Labelled checkbox.                                                   | —                                |
 | [`Switch`](./Switch)               | Labelled toggle switch.                                              | —                                |
 | [`Field`](./Field)                 | Label + control + help/error wrapper that hands the id to its child. | —                                |
-| [`RadioGroup`](./RadioGroup)       | Single-choice radio list.                                            | —                                |
+| [`RadioGroup`](./Radio)            | Single-choice radio list.                                            | `Radio`                          |
 | [`Select`](./Select)               | Custom single select composed from options.                          | `SelectOption`                   |
 | [`GroupChips`](./GroupChips)       | Segmented pill bar for a single choice.                              | `GroupChip`                      |
 | [`Toggle`](./Toggle)               | Pressed/unpressed button and toggle groups.                          | `ToggleGroup`, `ToggleGroupItem` |

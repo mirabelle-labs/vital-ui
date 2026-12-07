@@ -9,7 +9,7 @@
 		{ name: 'children', type: 'text', default: 'Auto-save', label: 'Label' }
 	]);
 
-	let darkPreview = $state(false);
+	let pinned = $state(false);
 </script>
 
 <Playground name="Switch" {controls}>
@@ -30,7 +30,7 @@
 					<Switch checked={row.on} />
 				</FlexRow>
 			{/each}
-			<Switch size="sm" bind:checked={darkPreview}>Preview in dark (bound: {darkPreview})</Switch>
+			<Switch size="sm" bind:checked={pinned}>Pin the sidebar (bound: {pinned})</Switch>
 		</FlexCol>
 	</DemoSection>
 </Playground>

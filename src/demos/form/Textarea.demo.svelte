@@ -26,7 +26,7 @@
 	{/snippet}
 
 	<DemoSection title="In a Field">
-		<Field label="Message" help="Markdown is supported." class="max-w-container-sm">
+		<Field label="Message" help="Shared with your team." class="max-w-container-sm">
 			{#snippet children(id)}<Textarea {id} rows={4} placeholder="Tell us more…" />{/snippet}
 		</Field>
 	</DemoSection>

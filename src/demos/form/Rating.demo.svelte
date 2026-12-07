@@ -4,7 +4,7 @@
 
 	const controls = defineControls([
 		{ name: 'value', type: 'number', default: 3.5, min: 0, max: 5, step: 0.5 },
-		{ name: 'max', type: 'number', default: 5, min: 3, max: 10, step: 1 },
+		{ name: 'max', type: 'number', default: 5, min: 5, max: 10, step: 1 },
 		{ name: 'size', type: 'select', options: ['sm', 'md', 'lg'], default: 'md' },
 		{
 			name: 'color',

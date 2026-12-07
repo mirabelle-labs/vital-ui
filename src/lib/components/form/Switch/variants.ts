@@ -13,8 +13,8 @@ export const switchTrackVariants = cva(
 	{
 		variants: {
 			size: {
-				sm: 'w-9 h-lg after:size-md peer-checked:after:translate-x-4',
-				md: 'w-11 h-xl after:size-lg peer-checked:after:translate-x-5'
+				sm: 'w-9 h-lg after:size-md peer-checked:after:translate-x-4 rtl:peer-checked:after:-translate-x-4',
+				md: 'w-11 h-xl after:size-lg peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5'
 			}
 		},
 		defaultVariants: { size: 'md' }

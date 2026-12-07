@@ -4,7 +4,7 @@
 
 	const controls = defineControls([
 		{ name: 'left', type: 'text', default: 'Available', label: 'Left title' },
-		{ name: 'right', type: 'text', default: 'Enabled', label: 'Right title' }
+		{ name: 'right', type: 'text', default: 'Active', initial: 'Enabled', label: 'Right title' }
 	]);
 
 	const REGIONS = [
