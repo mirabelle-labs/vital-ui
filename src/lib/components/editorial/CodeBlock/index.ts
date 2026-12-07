@@ -4,6 +4,7 @@ export {
 	codeBlockLineVariants,
 	codeBlockNumberVariants,
 	codeBlockContentVariants,
+	codeBlockCodeVariants,
 	CODE_TOKEN_CLASS,
 	type CodeBlockVariants
 } from './variants';

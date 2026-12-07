@@ -42,9 +42,7 @@
 		{@render children?.()}
 	</div>
 	{#if aside}
-		<aside
-			class={cn(splitAsideVariants({ side, sticky }), asideHiddenOnMobile && 'hidden lg:block')}
-		>
+		<aside class={splitAsideVariants({ side, sticky, hiddenOnMobile: asideHiddenOnMobile })}>
 			{@render aside()}
 		</aside>
 	{/if}

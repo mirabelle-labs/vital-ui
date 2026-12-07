@@ -51,7 +51,7 @@
 		class={userMenuTriggerVariants()}
 	>
 		{#if src}
-			<img {src} alt={name} class={userMenuAvatarVariants({ kind: 'image' })} />
+			<img {src} alt="" class={userMenuAvatarVariants({ kind: 'image' })} />
 		{:else}
 			<span class={userMenuAvatarVariants({ kind: 'initials' })}>{fallbackInitials}</span>
 		{/if}
@@ -66,7 +66,8 @@
 			stroke="currentColor"
 			stroke-width="2"
 			stroke-linecap="round"
-			stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg
+			stroke-linejoin="round"
+			aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg
 		>
 	</button>
 	{#if open}

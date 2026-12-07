@@ -20,6 +20,14 @@ export const codeBlockNumberVariants = cva(
 
 export const codeBlockContentVariants = cva('table-cell');
 
+/** The `<code>` element: a table when the line-number gutter is on. */
+export const codeBlockCodeVariants = cva('', {
+	variants: {
+		numbers: { true: 'table w-full', false: '' }
+	},
+	defaultVariants: { numbers: false }
+});
+
 /** One class per highlight kind — the colours come from the design tokens. */
 export const CODE_TOKEN_CLASS: Record<TokenKind, string> = {
 	plain: 'text-code-plain',

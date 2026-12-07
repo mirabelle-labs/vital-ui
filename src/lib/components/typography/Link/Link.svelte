@@ -21,7 +21,7 @@
 <a
 	{href}
 	target={isExternal ? '_blank' : undefined}
-	rel={isExternal ? 'noopener noreferrer' : undefined}
+	rel={isExternal || rest.target === '_blank' ? 'noopener noreferrer' : undefined}
 	class={cn(linkVariants({ variant }), className)}
 	{...rest}
 >

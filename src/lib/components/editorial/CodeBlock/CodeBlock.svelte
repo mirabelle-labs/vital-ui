@@ -6,6 +6,7 @@
 		codeBlockLineVariants,
 		codeBlockNumberVariants,
 		codeBlockContentVariants,
+		codeBlockCodeVariants,
 		CODE_TOKEN_CLASS,
 		type CodeBlockVariants
 	} from './variants';
@@ -81,7 +82,7 @@
 {/snippet}
 
 <pre class={cn(codeBlockVariants({ size, padding, wrap }), className)}><code
-		class={numbers ? 'table w-full' : ''}
+		class={codeBlockCodeVariants({ numbers })}
 		>{#if numbers}{#each lines as items, i (i)}{@render numbered(
 					items,
 					i + 1

@@ -8,7 +8,9 @@
 	import {
 		sectionHeaderVariants,
 		sectionHeaderActionsVariants,
+		sectionHeaderDescriptionVariants,
 		SECTION_HEADER_SIZES,
+		SECTION_HEADER_LEVELS,
 		type SectionHeaderVariants,
 		type SectionHeaderSize
 	} from './variants';
@@ -49,7 +51,7 @@
 	}: Props = $props();
 
 	const scale = $derived(SECTION_HEADER_SIZES[size]);
-	const level = $derived(Number(as.slice(1)) as 1 | 2 | 3 | 4);
+	const level = $derived(SECTION_HEADER_LEVELS[as]);
 	// On a filled band the eyebrow goes inverse, so the title and body follow it.
 	const inverse = $derived(color === 'inverse');
 </script>
@@ -66,7 +68,7 @@
 			<Text
 				size={scale.description}
 				color={inverse ? 'inverse-muted' : 'muted'}
-				class={cn('mt-3xs max-w-prose', align === 'center' && 'mx-auto')}
+				class={sectionHeaderDescriptionVariants({ align })}
 			>
 				{description}
 			</Text>

@@ -47,9 +47,11 @@ export const splitAsideVariants = cva('min-w-0', {
 		sticky: {
 			true: 'lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100svh-6rem)] lg:overflow-y-auto',
 			false: ''
-		}
+		},
+		/** Hidden below `lg`, where a Drawer takes over the rail. */
+		hiddenOnMobile: { true: 'hidden lg:block', false: '' }
 	},
-	defaultVariants: { side: 'end', sticky: false }
+	defaultVariants: { side: 'end', sticky: false, hiddenOnMobile: false }
 });
 
 export type SplitVariants = VariantProps<typeof splitVariants>;

@@ -34,6 +34,12 @@ export const sectionHeaderVariants = cva('flex gap-md', {
 
 export const sectionHeaderActionsVariants = cva('flex items-center gap-2xs shrink-0');
 
+export const sectionHeaderDescriptionVariants = cva('mt-3xs max-w-prose', {
+	variants: {
+		align: { start: '', center: 'mx-auto' }
+	}
+});
+
 /**
  * One `size` drives the eyebrow, the title and the description at once. The
  * values are the sizes of Eyebrow / Heading / Text, so a section header and a
@@ -44,6 +50,9 @@ export const SECTION_HEADER_SIZES = {
 	md: { label: 'md', title: 'xl', description: 'sm' },
 	lg: { label: 'lg', title: '3xl', description: 'md' }
 } as const;
+
+/** Heading level by element name, so no cast is needed. */
+export const SECTION_HEADER_LEVELS = { h1: 1, h2: 2, h3: 3, h4: 4 } as const;
 
 export type SectionHeaderSize = keyof typeof SECTION_HEADER_SIZES;
 

@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { onDestroy } from 'svelte';
 	import { cn } from '$lib/utils/cn';
+	import { after } from '$lib/timing';
 	import {
 		copyCommandVariants,
 		copyCommandPromptVariants,
@@ -8,7 +10,7 @@
 		copyCommandIconVariants
 	} from './variants';
 
-	/** Shows a checkmark for ~1.6s after copying. */
+	/** Shows a checkmark for ~1.6s after copying. Nothing is claimed when the copy fails. */
 	interface Props {
 		command: string;
 		/** Leading prompt glyph; set to '' to hide. */
@@ -22,21 +24,22 @@
 	const COPIED_FEEDBACK_MS = 1600;
 
 	let copied = $state(false);
-	let timer: ReturnType<typeof setTimeout> | null = null;
+	let cancelReset: (() => void) | undefined;
 
 	async function copy() {
 		try {
 			await navigator.clipboard.writeText(command);
 		} catch {
-			/* clipboard unavailable (insecure context / denied) — still show feedback */
+			// Clipboard unavailable (insecure context or denied): no success to show.
+			return;
 		}
 		copied = true;
 		oncopy?.(command);
-		if (timer !== null) {
-			clearTimeout(timer);
-		}
-		timer = setTimeout(() => (copied = false), COPIED_FEEDBACK_MS);
+		cancelReset?.();
+		cancelReset = after(COPIED_FEEDBACK_MS, () => (copied = false));
 	}
+
+	onDestroy(() => cancelReset?.());
 </script>
 
 <div class={cn(copyCommandVariants(), className)}>

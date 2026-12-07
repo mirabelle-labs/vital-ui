@@ -45,11 +45,29 @@
 <Playground name="AppShell" {controls} canvasClass="p-0! items-stretch">
 	{#snippet preview(v)}
 		<!-- Scaled down so the whole frame fits inside the canvas. -->
+		{#snippet headerBar()}
+			<Breadcrumb size="sm">
+				<BreadcrumbItem href="#top">Cluster</BreadcrumbItem>
+				<BreadcrumbItem current>Overview</BreadcrumbItem>
+			</Breadcrumb>
+			<Spacer />
+			<IconButton aria-label="Search" size="sm"
+				><Icon name="fa-magnifying-glass" size="sm" /></IconButton
+			>
+			<UserMenu name="Ada Lovelace" detail="ada@vital.dev">
+				<MenuItem>Settings</MenuItem>
+			</UserMenu>
+		{/snippet}
 		<Polymorphic
 			as="div"
 			class="w-full h-[460px] overflow-hidden rounded-control border border-line"
 		>
-			<AppShell width={v.width} gap={v.gap} class="min-h-full h-full overflow-y-auto">
+			<AppShell
+				width={v.width}
+				gap={v.gap}
+				class="min-h-full h-full overflow-y-auto"
+				header={v.header ? headerBar : undefined}
+			>
 				{#snippet sidebar()}
 					{#if v.sidebar}
 						<Sidebar width="sm" class="h-full">
@@ -68,21 +86,6 @@
 								{/each}
 							</SidebarSection>
 						</Sidebar>
-					{/if}
-				{/snippet}
-				{#snippet header()}
-					{#if v.header}
-						<Breadcrumb size="sm">
-							<BreadcrumbItem href="#top">Cluster</BreadcrumbItem>
-							<BreadcrumbItem current>Overview</BreadcrumbItem>
-						</Breadcrumb>
-						<Spacer />
-						<IconButton aria-label="Search" size="sm"
-							><Icon name="fa-magnifying-glass" size="sm" /></IconButton
-						>
-						<UserMenu name="Ada Lovelace" detail="ada@vital.dev">
-							<MenuItem>Settings</MenuItem>
-						</UserMenu>
 					{/if}
 				{/snippet}
 

@@ -3,7 +3,7 @@
 	import { slide } from 'svelte/transition';
 	import { cn } from '$lib/utils/cn';
 	import { getAccordionContext } from './context';
-	import { getAccordionVariantContext } from './variant-context';
+	import { getAccordionVariantContext } from './variantContext';
 	import {
 		accordionItemVariants,
 		accordionTriggerVariants,

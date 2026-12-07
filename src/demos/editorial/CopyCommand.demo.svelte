@@ -16,7 +16,7 @@
 				prompt={v.prompt}
 				oncopy={(c) =>
 					toast.success({
-						title: 'Copied to your clipboard',
+						title: 'The command is on your clipboard',
 						description: c
 					})}
 			/>

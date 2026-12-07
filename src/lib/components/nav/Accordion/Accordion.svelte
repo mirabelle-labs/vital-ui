@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import { cn } from '$lib/utils/cn';
 	import { setAccordionContext } from './context';
-	import { setAccordionVariantContext } from './variant-context';
+	import { setAccordionVariantContext } from './variantContext';
 	import { accordionVariants, type AccordionVariants } from './variants';
 
 	interface Props {

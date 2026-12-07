@@ -4,6 +4,7 @@ export {
 	sectionVariants,
 	sectionHeaderVariants,
 	sectionHeaderActionsVariants,
+	sectionHeaderDescriptionVariants,
 	SECTION_HEADER_SIZES,
 	type SectionVariants,
 	type SectionHeaderVariants,

@@ -3,9 +3,14 @@
 	import { Playground, defineControls } from '$demo';
 
 	const controls = defineControls([
-		{ name: 'width', type: 'select', options: ['lg', 'xl', 'full'], default: 'xl' },
+		{ name: 'width', type: 'select', options: ['lg', 'xl', 'full'], default: 'lg' },
 		{ name: 'sticky', type: 'boolean', default: false },
-		{ name: 'shadow', type: 'select', options: ['none', 'raised', 'overlay'], default: 'none' },
+		{
+			name: 'shadow',
+			type: 'select',
+			options: ['auto', 'none', 'raised', 'overlay'],
+			default: 'auto'
+		},
 		{ name: 'links', type: 'boolean', default: true, label: 'Show links' },
 		{ name: 'actions', type: 'boolean', default: true, label: 'Show actions' }
 	]);
