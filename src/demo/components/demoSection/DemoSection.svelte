@@ -63,7 +63,7 @@
 			{#snippet trigger(expanded)}
 				<span class={sourceToggleVariants()}>
 					<Icon name="fa-chevron-right" size="sm" class={sourceChevronVariants({ expanded })} />
-					Source
+					{t('components.source')}
 				</span>
 			{/snippet}
 			<CodePreview code={source} />

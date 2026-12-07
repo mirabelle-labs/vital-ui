@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { Button, Icon, type ButtonVariants } from '$lib';
-	import { cn } from '$lib/utils/cn';
 	import { t } from '../../i18n';
 	import { SITE } from '../../seo';
 	import { githubLabelVariants } from './variants';
@@ -22,7 +21,7 @@
 	size="sm"
 	{variant}
 	aria-label={t('common.viewOnGithub')}
-	class={cn(className)}
+	class={className}
 >
 	<Icon name="fa-github" weight="brands" size="sm" />
 	<span class={githubLabelVariants()}>GitHub</span>

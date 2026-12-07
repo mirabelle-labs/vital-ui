@@ -10,5 +10,6 @@
 	"components.props": "Props",
 	"components.reset": "Réinitialiser",
 	"components.resize": "Redimensionner",
+	"components.source": "Source",
 	"components.thisComponentHasNo": "Ce composant n'a aucune prop dans le playground."
 }

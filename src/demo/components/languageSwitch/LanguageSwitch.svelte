@@ -41,7 +41,7 @@
 			onclick={toggle}
 			aria-haspopup="menu"
 			aria-expanded={isOpen}
-			aria-label={NAMES[active]}
+			aria-label="{active.toUpperCase()} - {NAMES[active]}"
 		>
 			{@render flag(active)}
 			{active.toUpperCase()}

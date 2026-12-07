@@ -32,7 +32,7 @@
 	function numberFrom(text: string, fallback: number): number {
 		const parsed = Number(text);
 
-		return text.trim() === '' || Number.isNaN(parsed) ? fallback : parsed;
+		return text.trim() === '' || !Number.isFinite(parsed) ? fallback : parsed;
 	}
 </script>
 

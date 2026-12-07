@@ -10,5 +10,6 @@
 	"components.props": "Props",
 	"components.reset": "Reset",
 	"components.resize": "Resize",
+	"components.source": "Source",
 	"components.thisComponentHasNo": "This component has no playground props."
 }
