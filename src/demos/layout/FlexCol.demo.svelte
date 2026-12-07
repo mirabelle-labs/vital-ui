@@ -2,8 +2,7 @@
 	import { Button, Card, CardBody, FlexCol, FlexRow, Text, gapOptions } from '$lib';
 	import { Playground, DemoSection, defineControls } from '$demo';
 
-	const BOX =
-		'h-10 rounded-control bg-primary-100 dark:bg-primary-500/20 text-primary-700 dark:text-primary-200 text-xs font-medium';
+	const BOX = 'h-10 rounded-control bg-primary-soft text-primary-soft-fg text-xs font-medium';
 	const WIDTHS = ['w-24', 'w-40', 'w-32'];
 
 	const controls = defineControls([

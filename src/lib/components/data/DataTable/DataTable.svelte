@@ -1,6 +1,5 @@
 <script lang="ts" generics="T">
 	import type { Snippet } from 'svelte';
-	import { cn } from '$lib/utils/cn';
 	import Table from '../Table/Table.svelte';
 	import TableContainer from '../Table/TableContainer.svelte';
 	import type { TableVariants } from '../Table/variants';
@@ -182,7 +181,7 @@
 	</thead>
 {/snippet}
 
-<TableContainer {stickyHeader} {maxH} class={cn(className)}>
+<TableContainer {stickyHeader} {maxH} class={className}>
 	{#if loading}
 		<SkeletonTable rows={skeletonRows} cols={columns.length + (selectable ? 1 : 0)} class="p-md" />
 	{:else if rows.length === 0}

@@ -27,10 +27,10 @@ export const overlayBadgeCountVariants = cva(
 	{
 		variants: {
 			placement: {
-				'top-end': '-top-1 -end-1',
-				'bottom-end': '-bottom-1 -end-1',
-				'top-start': '-top-1 -start-1',
-				'bottom-start': '-bottom-1 -start-1'
+				'top-end': '-top-3xs -end-3xs',
+				'bottom-end': '-bottom-3xs -end-3xs',
+				'top-start': '-top-3xs -start-3xs',
+				'bottom-start': '-bottom-3xs -start-3xs'
 			}
 		},
 		defaultVariants: { placement: 'bottom-end' }

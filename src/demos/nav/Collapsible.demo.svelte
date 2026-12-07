@@ -11,7 +11,7 @@
 			<Collapsible open={v.open} class="max-w-container-md w-full">
 				{#snippet trigger(isOpen)}
 					<span
-						class="inline-flex items-center gap-2xs text-sm font-medium text-fg hover:text-primary-600 transition-colors"
+						class="inline-flex items-center gap-2xs text-sm font-medium text-fg hover:text-primary-fg transition-colors"
 					>
 						<Icon
 							name={isOpen ? 'fa-chevron-down' : 'fa-chevron-right'}

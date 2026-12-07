@@ -7,7 +7,7 @@ export const barChartGridLineVariants = cva('text-line');
 export const barChartBarVariants = cva('', {
 	variants: {
 		highlighted: {
-			true: 'text-primary-600 dark:text-primary-400',
+			true: 'text-primary-fg',
 			false: 'text-primary-300 dark:text-primary-700'
 		}
 	},

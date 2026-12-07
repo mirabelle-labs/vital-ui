@@ -5,7 +5,7 @@ export const areaChartVariants = cva('w-full');
 export const areaChartLineVariants = cva('', {
 	variants: {
 		color: {
-			primary: 'text-primary-600 dark:text-primary-400',
+			primary: 'text-primary-fg',
 			secondary: 'text-secondary-500',
 			success: 'text-success-500',
 			danger: 'text-danger-500'

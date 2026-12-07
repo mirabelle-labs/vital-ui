@@ -5,7 +5,7 @@
 	const BOX =
 		'w-16 rounded-control bg-secondary-100 dark:bg-secondary-500/20 text-secondary-700 dark:text-secondary-200 text-xs font-medium';
 	const PILL =
-		'h-10 px-sm rounded-control bg-primary-100 dark:bg-primary-500/20 text-primary-700 dark:text-primary-200 text-xs font-medium';
+		'h-10 px-sm rounded-control bg-primary-soft text-primary-soft-fg text-xs font-medium';
 
 	const controls = defineControls([
 		{ name: 'gap', type: 'select', options: gapOptions, default: 'md' },

@@ -22,7 +22,7 @@
 					<Heading level={2} color={v.bg === 'brand' || v.bg === 'dark' ? 'inverse' : 'neutral'}
 						>A page band</Heading
 					>
-					<Text class={v.bg === 'brand' || v.bg === 'dark' ? 'text-white/80' : ''}>
+					<Text color={v.bg === 'brand' || v.bg === 'dark' ? 'inverse-muted' : 'neutral'}>
 						Sections group a page into bands with their own background tone and vertical rhythm. Put
 						a Container inside to align content.
 					</Text>

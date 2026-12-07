@@ -14,7 +14,7 @@ export const tabVariants = cva(
 	{
 		variants: {
 			active: {
-				true: 'text-primary-fg after:absolute after:start-0 after:end-0 after:-bottom-px after:h-0.5 after:bg-primary-600 dark:after:bg-primary-400 after:rounded-full',
+				true: 'text-primary-fg after:absolute after:start-0 after:end-0 after:-bottom-px after:h-0.5 after:bg-primary-fg after:rounded-full',
 				false: 'text-fg-muted hover:text-fg'
 			}
 		},

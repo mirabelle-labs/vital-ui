@@ -22,7 +22,7 @@ export const proseVariants = cva(
 		// quote
 		'[&_blockquote]:border-s-[3px] [&_blockquote]:border-primary-500 [&_blockquote]:ps-md [&_blockquote]:my-xl [&_blockquote]:text-lg [&_blockquote]:italic [&_blockquote]:text-fg',
 		// code
-		'[&_pre]:text-xs [&_pre]:font-mono [&_pre]:p-md [&_pre]:rounded-control [&_pre]:bg-night [&_pre]:text-gray-100 [&_pre]:overflow-x-auto [&_pre]:my-xl',
+		'[&_pre]:text-xs [&_pre]:font-mono [&_pre]:p-md [&_pre]:rounded-control [&_pre]:bg-night [&_pre]:text-white [&_pre]:overflow-x-auto [&_pre]:my-xl',
 		'[&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.85em] [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-4xs [&_:not(pre)>code]:rounded-inline [&_:not(pre)>code]:border [&_:not(pre)>code]:border-line [&_:not(pre)>code]:bg-surface-2 [&_:not(pre)>code]:text-fg-muted',
 		// figure / rule
 		'[&_figure]:my-xl [&_figcaption]:text-xs [&_figcaption]:text-fg-subtle [&_figcaption]:text-center [&_figcaption]:mt-2xs',

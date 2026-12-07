@@ -11,7 +11,7 @@ export const dataTableSortVariants = cva(
 	}
 );
 
-export const dataTableSortIconVariants = cva('size-3 transition-transform', {
+export const dataTableSortIconVariants = cva('size-xs transition-transform', {
 	variants: {
 		direction: { asc: '', desc: 'rotate-180', none: 'opacity-50' }
 	},

@@ -14,7 +14,7 @@
 		<FlexCol
 			gap="3xs"
 			align="center"
-			class="w-full py-xl rounded-surface {v.color === 'inverse' ? 'bg-gray-900' : ''}"
+			class="w-full py-xl rounded-surface {v.color === 'inverse' ? 'bg-night' : ''}"
 		>
 			<Eyebrow color={v.color} size={v.size}>{v.children}</Eyebrow>
 			<Heading
@@ -26,7 +26,8 @@
 			>
 			<Text
 				align="center"
-				class="max-w-container-md {v.color === 'inverse' ? 'text-white/80' : 'text-fg-muted'}"
+				color={v.color === 'inverse' ? 'inverse-muted' : 'muted'}
+				class="max-w-container-md"
 				>The eyebrow sets context above the headline without competing with it.</Text
 			>
 		</FlexCol>
@@ -50,7 +51,7 @@
 		title="inverse, on a filled band"
 		description="The quiet white the eyebrow takes on a brand or dark band — `Section bg=&quot;brand&quot;` sets the same tone for the heading under it."
 	>
-		<FlexCol gap="2xs" class="w-full rounded-surface bg-gray-900 py-xl px-lg" align="center">
+		<FlexCol gap="2xs" class="w-full rounded-surface bg-night py-xl px-lg" align="center">
 			<Eyebrow color="inverse" size="lg">On a dark band</Eyebrow>
 			<Heading level={3} color="inverse">Reads without shouting</Heading>
 		</FlexCol>

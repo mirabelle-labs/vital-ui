@@ -15,7 +15,7 @@
 
 <Playground name="Spinner" {controls}>
 	{#snippet preview(v)}
-		<Polymorphic as="div" class={v.color === 'white' ? 'rounded-control bg-gray-900 p-md' : ''}>
+		<Polymorphic as="div" class={v.color === 'white' ? 'rounded-control bg-night p-md' : ''}>
 			<Spinner size={v.size} color={v.color} />
 		</Polymorphic>
 	{/snippet}
